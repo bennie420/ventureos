@@ -1,0 +1,10 @@
+interface:
+  display_name: "Venture Launch Packet Creation (v2 Multi-Agent)"
+  architecture: "blackboard-4-tier"
+  orchestration: "auto-continue-with-critic-gates"
+  agents:
+    - executive
+    - researcher
+    - writer
+    - editor
+    - critic

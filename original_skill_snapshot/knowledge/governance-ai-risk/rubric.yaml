@@ -1,0 +1,25 @@
+domain: "governance-ai-risk"
+playbook_id: "PB-GOV"
+target_files:
+  - "14_Risk_and_Compliance.md"
+  - "16_AI_Agent_Instructions.md"
+
+required_playbook_refs:
+  - "PB-GOV-01"
+  - "PB-GOV-02"
+  - "PB-GOV-03"
+  - "PB-GOV-04"
+
+structural_checks:
+  - id: "GOV-S01"
+    severity: "BLOCKER"
+    description: "Must include human approval gates for high-risk agent actions."
+    pattern: "(?i)(human approval|approval gate)"
+  - id: "GOV-S02"
+    severity: "BLOCKER"
+    description: "Must require qualified legal/tax/regulatory review."
+    pattern: "(?i)(qualified review|qualified legal|regulatory review)"
+  - id: "GOV-S03"
+    severity: "MAJOR"
+    description: "Must cover likelihood, severity, mitigation, privacy, and security."
+    pattern: "(?i)(likelihood|severity|mitigation|privacy|security)"

@@ -1,0 +1,24 @@
+domain: "market-competitive"
+playbook_id: "PB-MKT"
+target_files:
+  - "07_Market_and_Competition.md"
+
+required_playbook_refs:
+  - "PB-MKT-01"
+  - "PB-MKT-02"
+  - "PB-MKT-03"
+  - "PB-MKT-04"
+
+structural_checks:
+  - id: "MKT-S01"
+    severity: "BLOCKER"
+    description: "Must include TAM, SAM, SOM formulas or symbolic definitions."
+    pattern: "(?i)tam[\\s\\S]*sam[\\s\\S]*som"
+  - id: "MKT-S02"
+    severity: "MAJOR"
+    description: "Must include direct/indirect competitors and substitutes."
+    pattern: "(?i)(direct|indirect|substitute|alternative)"
+  - id: "MKT-S03"
+    severity: "MAJOR"
+    description: "Must bucket capabilities (must match / must outperform / differentiators)."
+    pattern: "(?i)(must match|must outperform|not worth pursuing)"

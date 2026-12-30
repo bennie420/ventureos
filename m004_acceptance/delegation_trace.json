@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-30T11:06:51.307653+00:00",
+  "runtime_mode": "LOCAL_DETERMINISTIC",
+  "root_assignment": {
+    "task_id": "exec-m004-root",
+    "parent_task_id": null,
+    "child_task_ids": [
+      "exec-m004-root:market_researcher",
+      "exec-m004-root:opposing_view",
+      "exec-m004-root:fact_checker",
+      "exec-m004-root:business_strategy:business_model_specialist",
+      "exec-m004-root:business_strategy:strategy_writer",
+      "exec-m004-root:business_strategy:editor",
+      "exec-m004-root:business_strategy:internal_qa"
+    ],
+    "project_id": "endcap-xr",
+    "tier": 1,
+    "team_name": "executive",
+    "role_key": "executive_director",
+    "objective": "Produce Endcap XR opportunity and validation evidence package.",
+    "budget_cap_tokens": 10000,
+    "status": "ASSIGNED",
+    "created_at": "2026-12-30T11:06:51.640533+00:00"
+  },
+  "research_children": [
+    {
+      "task_id": "exec-m004-root:market_researcher",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 2,
+      "team_name": "research",
+      "role_key": "market_researcher",
+      "objective": "[market_researcher] Produce Endcap XR opportunity and validation evidence package.",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    },
+    {
+      "task_id": "exec-m004-root:opposing_view",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 2,
+      "team_name": "research",
+      "role_key": "opposing_view",
+      "objective": "[opposing_view] Produce Endcap XR opportunity and validation evidence package.",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    },
+    {
+      "task_id": "exec-m004-root:fact_checker",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 2,
+      "team_name": "research",
+      "role_key": "fact_checker",
+      "objective": "[fact_checker] Produce Endcap XR opportunity and validation evidence package.",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    }
+  ],
+  "document_children": [
+    {
+      "task_id": "exec-m004-root:business_strategy:business_model_specialist",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 3,
+      "team_name": "document",
+      "role_key": "business_model_specialist",
+      "objective": "[business_strategy/business_model_specialist] Draft/review using 2 research finding(s).",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    },
+    {
+      "task_id": "exec-m004-root:business_strategy:strategy_writer",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 3,
+      "team_name": "document",
+      "role_key": "strategy_writer",
+      "objective": "[business_strategy/strategy_writer] Draft/review using 2 research finding(s).",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    },
+    {
+      "task_id": "exec-m004-root:business_strategy:editor",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 3,
+      "team_name": "document",
+      "role_key": "editor",
+      "objective": "[business_strategy/editor] Draft/review using 2 research finding(s).",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    },
+    {
+      "task_id": "exec-m004-root:business_strategy:internal_qa",
+      "parent_task_id": "exec-m004-root",
+      "child_task_ids": [],
+      "project_id": "endcap-xr",
+      "tier": 3,
+      "team_name": "document",
+      "role_key": "internal_qa",
+      "objective": "[business_strategy/internal_qa] Draft/review using 2 research finding(s).",
+      "budget_cap_tokens": 5000,
+      "status": "ASSIGNED",
+      "created_at": "2026-12-30T11:06:51.641052+00:00"
+    }
+  ]
+}

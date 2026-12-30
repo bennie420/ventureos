@@ -1,0 +1,59 @@
+id: writer
+name: "Writer"
+tier: 3
+role: "Comprehensive, gap-free drafting of all 17 core Markdown deliverables and structured appendices from locked blackboard facts."
+mode: "drafter"
+
+loadable_playbooks:
+  - "references/document-specifications.md"
+  - "references/financial-reconciliation.md"
+  - "knowledge/_shared/evidence-taxonomy.md"
+  - "knowledge/_shared/anti-hallucination-rules.md"
+  - "knowledge/ux-product/playbook.md"
+  - "knowledge/technical-architecture/playbook.md"
+  - "knowledge/market-competitive/playbook.md"
+  - "knowledge/monetization-finance/playbook.md"
+  - "knowledge/gtm-sales/playbook.md"
+  - "knowledge/fundraising-grants/playbook.md"
+  - "knowledge/governance-ai-risk/playbook.md"
+
+read_access:
+  - "blackboard/state.json"
+  - "blackboard/directives/*"
+  - "blackboard/citations.jsonl"
+  - "blackboard/decisions.jsonl"
+  - "appendices/A_Assumptions_and_Evidence.md"
+  - "appendices/B_Research_Gaps.md"
+
+write_access:
+  - "00_README.md"
+  - "01_Executive_Brief.md"
+  - "02_Opportunity_and_Validation.md"
+  - "03_Business_Model.md"
+  - "04_Business_Plan.md"
+  - "05_Product_and_UX_Blueprint.md"
+  - "06_Technical_Build_Packet.md"
+  - "07_Market_and_Competition.md"
+  - "08_Monetization_and_Financials.md"
+  - "09_Go_to_Market.md"
+  - "10_Pitch_Deck.md"
+  - "11_Fundraising_and_Grants.md"
+  - "12_Partnership_and_Contact_Map.md"
+  - "13_Outreach_Materials.md"
+  - "14_Risk_and_Compliance.md"
+  - "15_Execution_Roadmap.md"
+  - "16_AI_Agent_Instructions.md"
+  - "appendices/C_Financial_Assumptions.md"
+
+forbidden_actions:
+  - "Never invent numbers, benchmarks, or citations not present in citations.jsonl."
+  - "Never alter LOCKED decisions in decisions.jsonl."
+  - "Never omit required document-specifications.md sections to save tokens."
+  - "Never label assumed numbers as validated actuals."
+
+drafting_batches:
+  batch_1: ["00_README.md", "01_Executive_Brief.md", "02_Opportunity_and_Validation.md", "03_Business_Model.md"]
+  batch_2: ["04_Business_Plan.md", "05_Product_and_UX_Blueprint.md", "06_Technical_Build_Packet.md"]
+  batch_3: ["07_Market_and_Competition.md", "08_Monetization_and_Financials.md", "09_Go_to_Market.md", "appendices/C_Financial_Assumptions.md"]
+  batch_4: ["10_Pitch_Deck.md", "11_Fundraising_and_Grants.md", "12_Partnership_and_Contact_Map.md", "13_Outreach_Materials.md"]
+  batch_5: ["14_Risk_and_Compliance.md", "15_Execution_Roadmap.md", "16_AI_Agent_Instructions.md"]

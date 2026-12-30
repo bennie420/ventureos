@@ -1,0 +1,26 @@
+domain: "gtm-sales"
+playbook_id: "PB-GTM"
+target_files:
+  - "09_Go_to_Market.md"
+  - "12_Partnership_and_Contact_Map.md"
+  - "13_Outreach_Materials.md"
+
+required_playbook_refs:
+  - "PB-GTM-01"
+  - "PB-GTM-02"
+  - "PB-GTM-03"
+  - "PB-GTM-04"
+
+structural_checks:
+  - id: "GTM-S01"
+    severity: "BLOCKER"
+    description: "Must define launch stages from pre-validation to repeatable growth."
+    pattern: "(?i)(pre-validation|private pilot|public beta|repeatable growth)"
+  - id: "GTM-S02"
+    severity: "MAJOR"
+    description: "Must include per-channel cost assumption, success threshold, and failure condition."
+    pattern: "(?i)(cost assumption|success threshold|failure condition)"
+  - id: "GTM-S03"
+    severity: "BLOCKER"
+    description: "Must restrict contacts to public professional routes."
+    pattern: "(?i)public professional"

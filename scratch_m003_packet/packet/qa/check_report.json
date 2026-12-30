@@ -1,0 +1,184 @@
+{
+  "status": "BLOCKED",
+  "required_files": 21,
+  "files_present": 9,
+  "errors": [
+    "00_README.md: missing metadata field project name",
+    "00_README.md: missing metadata field version",
+    "00_README.md: missing metadata field preparation date",
+    "00_README.md: missing metadata field confidentiality",
+    "00_README.md: missing coverage indicators: manifest, unresolved, quality",
+    "01_Executive_Brief.md: missing metadata field project name",
+    "01_Executive_Brief.md: missing metadata field version",
+    "01_Executive_Brief.md: missing metadata field preparation date",
+    "01_Executive_Brief.md: missing metadata field confidentiality",
+    "01_Executive_Brief.md: missing coverage indicators: problem, solution, risk, readiness, decision",
+    "02_Opportunity_and_Validation.md: missing metadata field project name",
+    "02_Opportunity_and_Validation.md: missing metadata field version",
+    "02_Opportunity_and_Validation.md: missing metadata field preparation date",
+    "02_Opportunity_and_Validation.md: missing metadata field confidentiality",
+    "02_Opportunity_and_Validation.md: missing coverage indicators: hypothesis, threshold, interview, pricing, experiment",
+    "03_Business_Model.md: missing metadata field project name",
+    "03_Business_Model.md: missing metadata field version",
+    "03_Business_Model.md: missing metadata field preparation date",
+    "03_Business_Model.md: missing metadata field confidentiality",
+    "03_Business_Model.md: missing coverage indicators: canvas, revenue, scalability, defensibility",
+    "04_Business_Plan.md: missing metadata field project name",
+    "04_Business_Plan.md: missing metadata field version",
+    "04_Business_Plan.md: missing metadata field preparation date",
+    "04_Business_Plan.md: missing metadata field confidentiality",
+    "04_Business_Plan.md: missing coverage indicators: operations, team, financial, funding, milestones",
+    "05_Product_and_UX_Blueprint.md: missing metadata field project name",
+    "05_Product_and_UX_Blueprint.md: missing metadata field version",
+    "05_Product_and_UX_Blueprint.md: missing metadata field preparation date",
+    "05_Product_and_UX_Blueprint.md: missing metadata field confidentiality",
+    "05_Product_and_UX_Blueprint.md: missing coverage indicators: mvp, accessibility, acceptance, activation, retention",
+    "06_Technical_Build_Packet.md: missing metadata field project name",
+    "06_Technical_Build_Packet.md: missing metadata field version",
+    "06_Technical_Build_Packet.md: missing metadata field preparation date",
+    "06_Technical_Build_Packet.md: missing metadata field confidentiality",
+    "06_Technical_Build_Packet.md: missing coverage indicators: architecture, security, testing, authentication, deployment",
+    "07_Market_and_Competition.md: missing file",
+    "08_Monetization_and_Financials.md: missing file",
+    "09_Go_to_Market.md: missing file",
+    "10_Pitch_Deck.md: missing file",
+    "11_Fundraising_and_Grants.md: missing file",
+    "12_Partnership_and_Contact_Map.md: missing file",
+    "13_Outreach_Materials.md: missing file",
+    "14_Risk_and_Compliance.md: missing file",
+    "15_Execution_Roadmap.md: missing file",
+    "16_AI_Agent_Instructions.md: missing file",
+    "appendices/A_Assumptions_and_Evidence.md: missing metadata field project name",
+    "appendices/A_Assumptions_and_Evidence.md: missing metadata field version",
+    "appendices/A_Assumptions_and_Evidence.md: missing metadata field preparation date",
+    "appendices/A_Assumptions_and_Evidence.md: missing metadata field confidentiality",
+    "appendices/A_Assumptions_and_Evidence.md: missing coverage indicators: claim, classification, source, confidence, validation",
+    "appendices/B_Research_Gaps.md: missing metadata field project name",
+    "appendices/B_Research_Gaps.md: missing metadata field version",
+    "appendices/B_Research_Gaps.md: missing metadata field preparation date",
+    "appendices/B_Research_Gaps.md: missing metadata field confidentiality",
+    "appendices/B_Research_Gaps.md: missing coverage indicators: missing, method, priority, decision, source",
+    "appendices/C_Financial_Assumptions.md: missing file",
+    "appendices/D_Decision_Log.md: missing file",
+    "00_README.md: manifest missing 01_Executive_Brief.md",
+    "00_README.md: manifest missing 02_Opportunity_and_Validation.md",
+    "00_README.md: manifest missing 03_Business_Model.md",
+    "00_README.md: manifest missing 04_Business_Plan.md",
+    "00_README.md: manifest missing 05_Product_and_UX_Blueprint.md",
+    "00_README.md: manifest missing 06_Technical_Build_Packet.md",
+    "00_README.md: manifest missing 07_Market_and_Competition.md",
+    "00_README.md: manifest missing 08_Monetization_and_Financials.md",
+    "00_README.md: manifest missing 09_Go_to_Market.md",
+    "00_README.md: manifest missing 10_Pitch_Deck.md",
+    "00_README.md: manifest missing 11_Fundraising_and_Grants.md",
+    "00_README.md: manifest missing 12_Partnership_and_Contact_Map.md",
+    "00_README.md: manifest missing 13_Outreach_Materials.md",
+    "00_README.md: manifest missing 14_Risk_and_Compliance.md",
+    "00_README.md: manifest missing 15_Execution_Roadmap.md",
+    "00_README.md: manifest missing 16_AI_Agent_Instructions.md",
+    "00_README.md: manifest missing appendices/A_Assumptions_and_Evidence.md",
+    "00_README.md: manifest missing appendices/B_Research_Gaps.md",
+    "00_README.md: manifest missing appendices/C_Financial_Assumptions.md",
+    "00_README.md: manifest missing appendices/D_Decision_Log.md",
+    "01_Executive_Brief.md: missing exact Founder Decision Dashboard heading",
+    "01_Executive_Brief.md: dashboard missing overall readiness",
+    "01_Executive_Brief.md: dashboard missing problem confidence",
+    "01_Executive_Brief.md: dashboard missing solution confidence",
+    "01_Executive_Brief.md: dashboard missing market confidence",
+    "01_Executive_Brief.md: dashboard missing monetization confidence",
+    "01_Executive_Brief.md: dashboard missing technical readiness",
+    "01_Executive_Brief.md: dashboard missing go-to-market readiness",
+    "01_Executive_Brief.md: dashboard missing funding readiness"
+  ],
+  "warnings": [],
+  "details": {
+    "00_README.md": {
+      "bytes": 660,
+      "missing_indicators": [
+        "manifest",
+        "unresolved",
+        "quality"
+      ]
+    },
+    "01_Executive_Brief.md": {
+      "bytes": 669,
+      "missing_indicators": [
+        "problem",
+        "solution",
+        "risk",
+        "readiness",
+        "decision"
+      ]
+    },
+    "02_Opportunity_and_Validation.md": {
+      "bytes": 680,
+      "missing_indicators": [
+        "hypothesis",
+        "threshold",
+        "interview",
+        "pricing",
+        "experiment"
+      ]
+    },
+    "03_Business_Model.md": {
+      "bytes": 668,
+      "missing_indicators": [
+        "canvas",
+        "revenue",
+        "scalability",
+        "defensibility"
+      ]
+    },
+    "04_Business_Plan.md": {
+      "bytes": 667,
+      "missing_indicators": [
+        "operations",
+        "team",
+        "financial",
+        "funding",
+        "milestones"
+      ]
+    },
+    "05_Product_and_UX_Blueprint.md": {
+      "bytes": 678,
+      "missing_indicators": [
+        "mvp",
+        "accessibility",
+        "acceptance",
+        "activation",
+        "retention"
+      ]
+    },
+    "06_Technical_Build_Packet.md": {
+      "bytes": 676,
+      "missing_indicators": [
+        "architecture",
+        "security",
+        "testing",
+        "authentication",
+        "deployment"
+      ]
+    },
+    "appendices/A_Assumptions_and_Evidence.md": {
+      "bytes": 357,
+      "missing_indicators": [
+        "claim",
+        "classification",
+        "source",
+        "confidence",
+        "validation"
+      ]
+    },
+    "appendices/B_Research_Gaps.md": {
+      "bytes": 683,
+      "missing_indicators": [
+        "missing",
+        "method",
+        "priority",
+        "decision",
+        "source"
+      ]
+    }
+  },
+  "disclaimer": "Mechanical checks do not validate facts, citations, research freshness, math, or meaningful completeness. Manual acceptance is mandatory."
+}

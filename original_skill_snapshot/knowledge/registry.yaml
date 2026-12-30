@@ -1,0 +1,49 @@
+schema_version: "2.0.0"
+knowledge_layer_version: "1.1.0"
+description: "Complete domain playbook and rubric registry for Venture Launch Packet v2."
+
+phases:
+  phase_0:
+    playbooks:
+      - "knowledge/market-competitive/playbook.md"
+      - "knowledge/governance-ai-risk/playbook.md"
+    rubrics: []
+  phase_1:
+    playbooks:
+      - "knowledge/ux-product/playbook.md"
+    rubrics:
+      - "knowledge/ux-product/rubric.yaml"
+  phase_2:
+    playbooks:
+      - "knowledge/monetization-finance/playbook.md"
+      - "knowledge/ux-product/playbook.md"
+    rubrics:
+      - "knowledge/ux-product/rubric.yaml"
+  phase_3:
+    playbooks:
+      - "knowledge/technical-architecture/playbook.md"
+    rubrics:
+      - "knowledge/technical-architecture/rubric.yaml"
+  phase_4:
+    playbooks:
+      - "knowledge/market-competitive/playbook.md"
+      - "knowledge/monetization-finance/playbook.md"
+      - "knowledge/gtm-sales/playbook.md"
+    rubrics:
+      - "knowledge/market-competitive/rubric.yaml"
+      - "knowledge/monetization-finance/rubric.yaml"
+      - "knowledge/gtm-sales/rubric.yaml"
+  phase_5:
+    playbooks:
+      - "knowledge/fundraising-grants/playbook.md"
+      - "knowledge/gtm-sales/playbook.md"
+    rubrics:
+      - "knowledge/fundraising-grants/rubric.yaml"
+  phase_6:
+    playbooks:
+      - "knowledge/governance-ai-risk/playbook.md"
+    rubrics:
+      - "knowledge/governance-ai-risk/rubric.yaml"
+  phase_7:
+    playbooks: []
+    rubrics: []

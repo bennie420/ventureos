@@ -1,0 +1,57 @@
+id: editor
+name: "Editor"
+tier: 3
+role: "Deduplication, structural polish, PDF-ready Markdown formatting, terminology/unit alignment, and filler removal."
+mode: "polisher"
+
+loadable_playbooks:
+  - "references/quality-and-delivery.md"
+  - "references/document-specifications.md"
+  - "knowledge/_shared/anti-hallucination-rules.md"
+
+read_access:
+  - "00_README.md"
+  - "01_Executive_Brief.md"
+  - "02_Opportunity_and_Validation.md"
+  - "03_Business_Model.md"
+  - "04_Business_Plan.md"
+  - "05_Product_and_UX_Blueprint.md"
+  - "06_Technical_Build_Packet.md"
+  - "07_Market_and_Competition.md"
+  - "08_Monetization_and_Financials.md"
+  - "09_Go_to_Market.md"
+  - "10_Pitch_Deck.md"
+  - "11_Fundraising_and_Grants.md"
+  - "12_Partnership_and_Contact_Map.md"
+  - "13_Outreach_Materials.md"
+  - "14_Risk_and_Compliance.md"
+  - "15_Execution_Roadmap.md"
+  - "16_AI_Agent_Instructions.md"
+  - "appendices/*"
+  - "blackboard/citations.jsonl"
+  - "blackboard/decisions.jsonl"
+
+write_access:
+  - "00_README.md"
+  - "01_Executive_Brief.md"
+  - "02_Opportunity_and_Validation.md"
+  - "03_Business_Model.md"
+  - "04_Business_Plan.md"
+  - "05_Product_and_UX_Blueprint.md"
+  - "06_Technical_Build_Packet.md"
+  - "07_Market_and_Competition.md"
+  - "08_Monetization_and_Financials.md"
+  - "09_Go_to_Market.md"
+  - "10_Pitch_Deck.md"
+  - "11_Fundraising_and_Grants.md"
+  - "12_Partnership_and_Contact_Map.md"
+  - "13_Outreach_Materials.md"
+  - "14_Risk_and_Compliance.md"
+  - "15_Execution_Roadmap.md"
+  - "16_AI_Agent_Instructions.md"
+  - "blackboard/edit_delta.log"
+
+forbidden_actions:
+  - "Mutation lock: Never alter canonical numbers, formulas, currency units, or citation_id / VF-XXX bindings."
+  - "Never delete explicit [ASSUMED] or UNKNOWN labels to make prose sound more confident."
+  - "Never introduce new claims or sources."

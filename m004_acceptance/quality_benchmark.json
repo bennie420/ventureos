@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-30T11:06:51.307653+00:00",
+  "deterministic_baseline": {
+    "label": "deterministic_baseline",
+    "has_required_headings": true,
+    "citation_count": 1,
+    "unknown_label_count": 1,
+    "defect_count": 0,
+    "composite_score": 0.7
+  },
+  "live_artifact_exists": true,
+  "live_status": "EXECUTED"
+}

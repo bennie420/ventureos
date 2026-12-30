@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ventureos.local/schemas/master-document-registry-v1.1.schema.json",
+  "type": "object",
+  "required": [
+    "registry_id",
+    "version",
+    "definitions",
+    "activation_rules",
+    "canonical_skill_artifacts",
+    "global_skill_gates"
+  ],
+  "properties": {
+    "registry_id": {
+      "type": "string"
+    },
+    "version": {
+      "const": "1.1.0"
+    },
+    "definitions": {
+      "type": "array",
+      "minItems": 81,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "category",
+          "phase",
+          "activation",
+          "specification",
+          "research",
+          "evidence",
+          "acceptance",
+          "dependencies",
+          "agent",
+          "legal_ip_review",
+          "state_template"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^DOC-[0-9]{3}$",
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3
+          },
+          "phase": {
+            "enum": [
+              "phase_0",
+              "phase_1",
+              "phase_2",
+              "phase_3",
+              "phase_4",
+              "phase_5",
+              "phase_6",
+              "phase_7"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "specification": {
+            "type": "object",
+            "required": [
+              "required_sections",
+              "purpose"
+            ]
+          },
+          "research": {
+            "type": "object",
+            "required": [
+              "questions"
+            ]
+          },
+          "acceptance": {
+            "type": "object",
+            "required": [
+              "checks"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

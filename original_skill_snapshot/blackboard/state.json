@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0.0",
+  "packet_version": "0.1.0",
+  "project_name": null,
+  "preparation_date": null,
+  "current_phase": "phase_0_intake_and_research",
+  "auto_continue": true,
+  "max_critic_retries_per_phase": 2,
+  "facts_register": {
+    "VF-001": {
+      "key": "venture_identity",
+      "value": null,
+      "evidence_class": "UNKNOWN",
+      "locked": false,
+      "citation_ids": []
+    }
+  },
+  "phase_gates": {
+    "phase_0_intake_and_research": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_1_executive_and_validation": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_2_business_and_product": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_3_build": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_4_market_revenue_launch": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_5_funding_pitch_relationships": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_6_governance_and_execution": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    },
+    "phase_7_reconciliation_qa_delivery": {
+      "status": "PENDING",
+      "critic_retries": 0,
+      "check_packet_exit": null
+    }
+  },
+  "open_items_count": 0,
+  "blocking_defects": []
+}

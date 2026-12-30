@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-30T11:06:51.307653+00:00",
+  "bindings": [
+    {
+      "claim_id": "CLM-001",
+      "source_id": "SRC-ENDCAP-001",
+      "start_offset": 20,
+      "end_offset": 54,
+      "verbatim_quote": "Q2 pilot across 10 grocery stores.",
+      "passage_sha256": "59f5b772d396e62d6cd1a4af172d38d848a8d8efa39399bc2231d4aa3e5ca8ad"
+    },
+    {
+      "claim_id": "CLM-002",
+      "source_id": "SRC-ENDCAP-001",
+      "start_offset": 67,
+      "end_offset": 105,
+      "verbatim_quote": "headset battery life under 90 minutes.",
+      "passage_sha256": "63d15fd07490cbf192aa66903f6ea20835dae43fdc81ee612f2e845817905fd3"
+    }
+  ],
+  "verification": {
+    "CLM-001": true,
+    "CLM-002": true
+  }
+}

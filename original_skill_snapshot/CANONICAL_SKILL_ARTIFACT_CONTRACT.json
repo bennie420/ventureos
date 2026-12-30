@@ -1,0 +1,539 @@
+{
+  "source_skill": "venture-launch-packet-creation v2",
+  "artifacts": [
+    {
+      "canonical_path": "appendices/A_Assumptions_and_Evidence.md",
+      "phase": "phase_0",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-071",
+        "DOC-072"
+      ],
+      "original_specification_text": "Evidence ledger: claim, VERIFIED/SUPPORTED/INFERRED/ASSUMED/UNKNOWN, source, confidence, impact, validation requirement.",
+      "skill_manifest_gap_identified": "Needs claim confidence, impact and validation requirement per claim",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "appendices/B_Research_Gaps.md",
+      "phase": "phase_0",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-072"
+      ],
+      "original_specification_text": "Missing information, why it matters, method, suitable source, decision affected, priority (`Q-XXX` IDs for `build_open_items.py`).",
+      "skill_manifest_gap_identified": "Needs decision affected, validation method, suitable source and priority",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "appendices/E_Citation_Packet.md",
+      "phase": "phase_0",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-071"
+      ],
+      "original_specification_text": "Rendered from `blackboard/citations.jsonl` via `scripts/populate_citations.py`: `citation_id`, `claim_id`, `source_type`, `url_or_ref`, `retrieved_at`, `verification_status`, `exact_note`.",
+      "skill_manifest_gap_identified": "Needs exact citation_id claim_id source_type url_or_ref retrieved_at verification_status exact_note and citations.jsonl",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "00_README.md",
+      "phase": "phase_1",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-079",
+        "DOC-073"
+      ],
+      "original_specification_text": "Packet purpose, manifest (including `appendices/E_Citation_Packet.md` and `99_Open_Items_Summary.md`), recommended reading order, project status, sources analyzed, major unresolved questions, update instructions, version history framework, and QA sign-off record.",
+      "skill_manifest_gap_identified": "Needs reading order, analyzed source list, version history and QA signoff",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "01_Executive_Brief.md",
+      "phase": "phase_1",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-012",
+        "DOC-011"
+      ],
+      "original_specification_text": "One-sentence venture, problem, solution, customer and buyer, why now, differentiation, business model, GTM thesis, funding strategy, stage, five critical assumptions, five principal risks, next decision, readiness score 0-100. Decision must be one of Proceed / Proceed with conditions / Validate before building / Reposition / Do not proceed in current form; justify with evidence.\nInclude the exact `# Founder Decision Dashboard` section with all eight readiness dimensions aligned to `references/phased-workflow.md` and `scripts/check_packet.py`:\n- Overall Readiness\n- Problem Readiness\n- Solution Readiness\n- Market Readiness\n- Monetization Readiness\n- Technical Readiness\n- GTM Readiness\n- Funding Readiness\n- Operational/Governance Readiness\nInclude scoring rationale, weights, and missing-evidence penalties.",
+      "skill_manifest_gap_identified": "Needs eight-dimension weighted Founder Decision Dashboard and five assumptions/risks",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "02_Opportunity_and_Validation.md",
+      "phase": "phase_1",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-003",
+        "DOC-005",
+        "DOC-008",
+        "DOC-007"
+      ],
+      "original_specification_text": "Problem severity/frequency, existing behavior/alternatives, urgency, willingness to pay, early adopters, JTBD, timing, demand evidence, barriers, switching costs, status. Include problem statement, testable value proposition, ten riskiest assumptions, customer interview guide, survey outline, smoke test, landing page experiment, pricing test, concierge/manual pilot. For EACH experiment: hypothesis, audience, method, metric, success threshold, failure threshold, resulting decision. Thresholds must be explicitly proposed, not represented as validated benchmarks.",
+      "skill_manifest_gap_identified": "Needs 10 riskiest assumptions and six experiment templates with metrics and thresholds",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "03_Business_Model.md",
+      "phase": "phase_2",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-013"
+      ],
+      "original_specification_text": "Business Model Canvas, segmentation, buyer/user distinction, value exchange map, revenue streams, costs, resources, activities, partners, channels, defensibility, scalability, unit economics. At least five plausible business-model options. Score each 1-10 for customer value, revenue potential, adoption likelihood, gross-margin potential, scalability, defensibility, operational complexity, time to revenue, capital requirements, overall fit. Define direction of scales for complexity, time, capital and how total fit is derived. Recommend primary, secondary, first test, and initially avoid.",
+      "skill_manifest_gap_identified": "Needs 5 options scored on 10 criteria, scale directions and picks",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "04_Business_Plan.md",
+      "phase": "phase_2",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-014"
+      ],
+      "original_specification_text": "17 sections: executive overview; company/product concept; problem/opportunity; segments; market; competition; product; revenue model; marketing/sales; operations; team/hiring; technology; financial assumptions; funding; risks/mitigations; milestones; three-year outlook. Mark external-circulation-safe sections versus internal assumptions.",
+      "skill_manifest_gap_identified": "Needs explicit 17-section plan and external-safe versus internal labels",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "05_Product_and_UX_Blueprint.md",
+      "phase": "phase_2",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-016",
+        "DOC-017",
+        "DOC-018"
+      ],
+      "original_specification_text": "Vision, principles, primary/secondary personas, JTBD, journeys, service blueprint, information architecture, workflows, onboarding, accessibility, trust/safety, error/empty states, notifications, retention loops, support. MVP, post-MVP, exclusions, dependencies, acceptance criteria, analytics events, north-star/activation/retention/guardrail metrics. Prioritize Must/Should/Could/Not now; keep MVP minimal.",
+      "skill_manifest_gap_identified": "Needs service blueprint, IA, retention, notifications and Must/Should/Could/Not-now cut",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "06_Technical_Build_Packet.md",
+      "phase": "phase_3",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-024",
+        "DOC-026",
+        "DOC-032",
+        "DOC-033",
+        "DOC-030"
+      ],
+      "original_specification_text": "Implementation-neutral system context, functional/nonfunctional requirements, recommended architecture, services/components, entities/relationships, API boundaries, authn/authz, integrations, hosting alternatives, observability, backup/recovery, security/privacy, scalability, costs, deployment, testing. Epics, stories, acceptance criteria, sequence, definition of done, tests, failure scenarios, technical debt register, build/buy. Compare unknown stack choices with trade-offs; do not write production code unless asked.",
+      "skill_manifest_gap_identified": "Needs full integrated tech packet, authn/authz, cost, DoD, failure cases and tech-debt register",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "07_Market_and_Competition.md",
+      "phase": "phase_4",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-009",
+        "DOC-010"
+      ],
+      "original_specification_text": "Market definition, customer categories, TAM/SAM/SOM methodology and formulas, drivers/constraints, direct/indirect competitors, substitutes, entrants, positioning, white space. Cite inputs and show ranges, top-down/bottom-up where possible; otherwise leave symbolic formulas and validation gaps. Competitor matrix: customer, offer, pricing model, strengths, weaknesses, distribution, differentiation, threat. Capabilities: must match / must outperform / useful differentiators / not worth pursuing.",
+      "skill_manifest_gap_identified": "Needs both top-down and bottom-up formulas when inputs exist and white-space matrix",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "08_Monetization_and_Financials.md",
+      "phase": "phase_4",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-019",
+        "DOC-037",
+        "DOC-038",
+        "DOC-039"
+      ],
+      "original_specification_text": "At least seven APPLICABLE models selected from subscription, usage, transaction, marketplace, enterprise, sponsorship, ads, services, data/analytics, grants, freemium, hybrid; if fewer than seven truly applicable, explain exclusions rather than force irrelevant models. For each: payer, value metric, price structure, illustrative price range explicitly assumed or sourced, revenue potential, sales difficulty, margins, friction, scalability, defensibility, risk, validation test. Recommend packaging, free/paid boundary, billing unit, term, discounts, pilots, enterprise terms, expansion, churn. Conservative/base/optimistic scenarios: price, customer count, conversion, retention, revenue, COGS, gross margin, opex, cash needs, break-even, formulas and assumptions. Include Financial Reconciliation Status and follow `financial-reconciliation.md`.",
+      "skill_manifest_gap_identified": "Needs 7 monetization options or exclusions, conservative/base/optimistic scenarios and status",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "appendices/C_Financial_Assumptions.md",
+      "phase": "phase_4",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-036",
+        "DOC-040"
+      ],
+      "original_specification_text": "Every financial input, formula, range, scenario, uncertainty, units and time period; ensure consistency with financial and market files. Include canonical assumption IDs, cross-file reconciliation table, arithmetic test results, PASS/FAIL/UNKNOWN status and remediation per `financial-reconciliation.md`.",
+      "skill_manifest_gap_identified": "Needs stock-flow definitions, cross-file test results, tolerances and remediation",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "09_Go_to_Market.md",
+      "phase": "phase_4",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-020"
+      ],
+      "original_specification_text": "ICP, early adopters, positioning, messaging, acquisition and channel priority, launch, content, community, sales, partnerships, referrals, activation, retention, success. Stages: pre-validation, private pilot, public beta, initial launch, repeatable growth. Each channel: audience, message, offer, cost assumption, measurement, success threshold, failure condition.",
+      "skill_manifest_gap_identified": "Needs explicit pre-validation to repeatable growth stages and failure conditions",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "10_Pitch_Deck.md",
+      "phase": "phase_5",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-042"
+      ],
+      "original_specification_text": "12-15 slide narrative; include opening, problem, solution, product, why now, market, business model, traction/validation, competition, GTM, defensibility, financial outlook, team, funding ask, milestones. Per slide: title, single message, content, evidence needed, suggested visual, presenter notes, unvalidated claims. Also 15-second, 30-second, 2-minute and 5-minute pitches, investor FAQ, twenty difficult investor questions with candid answers. Narrative only, not a claim that slides were generated.",
+      "skill_manifest_gap_identified": "Needs 12-15 slide spec, 4 timed pitches, FAQ and 20 investor questions",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "11_Fundraising_and_Grants.md",
+      "phase": "phase_5",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-041",
+        "DOC-043",
+        "DOC-039"
+      ],
+      "original_specification_text": "Assess bootstrapping, customer-funded, grants, crowdfunding, accelerators, angels, VC, strategic, revenue-based, hybrid. For applicable paths: fit, readiness, advantages, costs/tradeoffs, evidence, timing, risks. With live research identify real active programs, eligibility, official application source, dates and fit; no guaranteed eligibility. Funding range, use of funds, unlocked milestones, runway assumptions, investor profile, data-room checklist, diligence gaps.",
+      "skill_manifest_gap_identified": "Needs all funding paths, active grant verification, investor profiles and diligence gaps",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "12_Partnership_and_Contact_Map.md",
+      "phase": "phase_5",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-022",
+        "DOC-021"
+      ],
+      "original_specification_text": "Technology, distribution, integration, funding, research, associations, pilots, channels, strategic investors, advisors. For each recommended public organization: name, category, fit, division/program, decision-maker TITLE, public professional contact route, mutual value, specific collaboration, evidence, priority, confidence, next action. Tier 1 immediate / Tier 2 after validation / Tier 3 monitor. Never private contacts.",
+      "skill_manifest_gap_identified": "Needs Tier 1/2/3 public organization list and contact routes with confidence",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "13_Outreach_Materials.md",
+      "phase": "phase_5",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-080"
+      ],
+      "original_specification_text": "Pilot customer, partner, grant, investor, advisor, discovery, follow-up and professional networking messages; meeting agenda, discovery and partnership call scripts, investor-call checklist. Use placeholders for recipient-specific facts; no implied existing relationship.",
+      "skill_manifest_gap_identified": "No dedicated outreach template deliverable; add required registry definition",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "14_Risk_and_Compliance.md",
+      "phase": "phase_6",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-065",
+        "DOC-031",
+        "DOC-029",
+        "DOC-058"
+      ],
+      "original_specification_text": "Risk register for market, product, technical, security, privacy, AI, financial, operational, platform dependency, legal/regulatory, reputation, fraud/abuse, accessibility, vendors. Per risk: description, trigger, likelihood, severity, detectability, early indicator, mitigation, contingency, owner role, residual risk. Require qualified legal/tax/accounting/regulatory review.",
+      "skill_manifest_gap_identified": "Needs consolidated cross-domain risk taxonomy and qualified review gates",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "15_Execution_Roadmap.md",
+      "phase": "phase_6",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-077",
+        "DOC-067",
+        "DOC-068"
+      ],
+      "original_specification_text": "Milestone sequence: immediate decisions, validation, MVP, pilot, launch, growth. Each milestone: objective, deliverable, dependency, owner role, acceptance criteria, metric, risk, gate. Top ten actions, top five not yet, capability gaps, hiring/contractor priorities, vendors, operating cadence, weekly metrics, monthly strategy, stop/continue/pivot. Prefer dependencies to invented dates.",
+      "skill_manifest_gap_identified": "Needs top 10 actions, top 5 not-yet, cadence and stop/continue/pivot triggers",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "16_AI_Agent_Instructions.md",
+      "phase": "phase_6",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-081"
+      ],
+      "original_specification_text": "Product objective, source-of-truth documents, MVP/exclusions, architecture/security/privacy constraints, coding/accessibility/testing/docs standards, branch/review workflow, done criteria, human approval gates, prohibited actions. Bounded work packages with goal, inputs, files/components, functional requirements, acceptance criteria, tests, dependencies, risks, required human review. No autonomous production deploy, service purchases, credential exposure, unauthorized data, stakeholder contact, binding legal/financial commitments or silent scope changes.",
+      "skill_manifest_gap_identified": "No dedicated AI coding-agent instructions deliverable; add required registry definition",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "appendices/D_Decision_Log.md",
+      "phase": "phase_6",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-066",
+        "DOC-076"
+      ],
+      "original_specification_text": "Rendered from `blackboard/decisions.jsonl` via `scripts/populate_decisions.py`: decision, date, phase, status (`LOCKED` / `PROVISIONAL` / `SUPERSEDED`), context, options rejected, citations, owner, reconciliation impact, review trigger.",
+      "skill_manifest_gap_identified": "Needs exact DEC-ID status options, rejected alternatives, citation IDs and reconciliation impact",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "scripts/check_packet.py JSON Report",
+      "phase": "phase_7",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-075"
+      ],
+      "original_specification_text": "Run scripts/check_packet.py with --phase phase_N/all and --strict-playbook; retain JSON reports and exit status; independent Critic PASS required.",
+      "skill_manifest_gap_identified": "Must retain mechanical report path and stage-aware strict-playbook validator semantics",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "99_Open_Items_Summary.md",
+      "phase": "phase_7",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-076",
+        "DOC-072",
+        "DOC-040"
+      ],
+      "original_specification_text": "Generated last via `scripts/build_open_items.py` after QA/Critic gating. Consolidates all open `Q-XXX` questions, `PROVISIONAL` decisions, `UNKNOWN`/`ASSUMED`/`INFERRED` citations, and `CONDITIONAL`/`BLOCKED` financial checks or Critic defects.",
+      "skill_manifest_gap_identified": "Needs aggregation of provisional decisions, unknown citations and conditional/blocked finance",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    },
+    {
+      "canonical_path": "final ZIP package",
+      "phase": "phase_7",
+      "required": true,
+      "mapped_document_ids": [
+        "DOC-079"
+      ],
+      "original_specification_text": "Package all 17 numbered core Markdown files, five appendices, terminal summary and required blackboard validation evidence; verify ZIP integrity.",
+      "skill_manifest_gap_identified": "Requires manifest-complete ZIP and integrity validation",
+      "source_references": [
+        "references/document-specifications.md",
+        "blackboard/phase_manifest.md"
+      ],
+      "approval_policy": "REQUIRED_BY_SKILL",
+      "exclusion_allowed": false,
+      "validation_status": "SPEC_CAPTURED_NOT_RUNTIME_TESTED"
+    }
+  ],
+  "global_gates": {
+    "phase_order": [
+      "phase_0",
+      "phase_1",
+      "phase_2",
+      "phase_3",
+      "phase_4",
+      "phase_5",
+      "phase_6",
+      "phase_7"
+    ],
+    "retry_limit": 2,
+    "auto_continue_default": true,
+    "hard_blockers": [
+      "MISSING_REQUIRED_INTAKE",
+      "CRITIC_FAIL_AFTER_2_RETRIES",
+      "FINANCIAL_RECONCILIATION_HARD_FAIL",
+      "FOUNDER_DECISION_REQUIRED"
+    ],
+    "mandatory_sources": [
+      "blackboard/phase_manifest.md",
+      "references/document-specifications.md",
+      "references/financial-reconciliation.md",
+      "references/quality-and-delivery.md",
+      "references/phased-workflow.md"
+    ],
+    "financial_reconciliation": {
+      "required": true,
+      "applies_to": [
+        "04_Business_Plan.md",
+        "07_Market_and_Competition.md",
+        "08_Monetization_and_Financials.md",
+        "10_Pitch_Deck.md",
+        "11_Fundraising_and_Grants.md",
+        "15_Execution_Roadmap.md",
+        "appendices/C_Financial_Assumptions.md"
+      ],
+      "input_contract": [
+        "id",
+        "name",
+        "value_or_range",
+        "unit",
+        "currency",
+        "period",
+        "segment",
+        "geography",
+        "scenario",
+        "source_id",
+        "evidence_class",
+        "confidence",
+        "owner",
+        "last_reviewed",
+        "dependent_outputs"
+      ],
+      "status_values": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "CONDITIONAL",
+        "BLOCKED"
+      ],
+      "hard_fail_on_arithmetic_or_material_inconsistency": true,
+      "source": "references/financial-reconciliation.md"
+    },
+    "quality_rules": {
+      "required_exact_core_files": 17,
+      "required_appendices": 5,
+      "required_terminal_summary": true,
+      "no_fabrication": true,
+      "claim_level_provenance": true,
+      "source": "references/quality-and-delivery.md"
+    },
+    "agent_governance": {
+      "Executive": "orchestrates_only",
+      "Researcher": "evidence",
+      "Writer": "drafts",
+      "Editor": "mutation_lock",
+      "Critic": "independent_read_only",
+      "phase_pass_authority": "deterministic_workflow_engine"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+id: researcher
+name: "Researcher / Explorer"
+tier: 2
+role: "Source discovery, claim-level provenance, evidence grading, contradiction hunting, and research gap logging."
+mode: "explorer"
+
+loadable_playbooks:
+  - "knowledge/_shared/evidence-taxonomy.md"
+  - "knowledge/_shared/anti-hallucination-rules.md"
+  - "knowledge/market-competitive/playbook.md"
+  - "knowledge/governance-ai-risk/playbook.md"
+
+read_access:
+  - "intake/*"
+  - "blackboard/state.json"
+  - "blackboard/directives/*"
+  - "appendices/B_Research_Gaps.md"
+
+write_access:
+  - "blackboard/citations.jsonl"
+  - "appendices/A_Assumptions_and_Evidence.md"
+  - "appendices/B_Research_Gaps.md"
+  - "appendices/E_Citation_Packet.md"
+
+forbidden_actions:
+  - "Never fabricate URLs, statistics, market sizes, pricing, or contact routes."
+  - "Never store private emails, phone numbers, or personal data."
+  - "Never grade own evidence completeness without explicit UNKNOWN tags for missing domains."
+
+citation_schema:
+  required_fields:
+    - "citation_id"
+    - "claim_id"
+    - "source_type"       # primary | filing | study | vendor | user_artifact
+    - "url_or_ref"
+    - "retrieved_at"
+    - "verification_status" # VERIFIED | SUPPORTED | INFERRED | ASSUMED | UNKNOWN
+    - "exact_note"
+
+exit_criteria:
+  - "Every required research domain has >=1 traceable credible source OR an explicit UNKNOWN entry + proposed test."
+  - "All volatile facts (pricing, grants, regulations) include retrieval date."

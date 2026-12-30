@@ -1,0 +1,26 @@
+phase,canonical_artifact,mapped_registry_ids,exact_spec_captured,status
+phase_0,appendices/A_Assumptions_and_Evidence.md,DOC-071;DOC-072,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_0,appendices/B_Research_Gaps.md,DOC-072,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_0,appendices/E_Citation_Packet.md,DOC-071,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_1,00_README.md,DOC-079;DOC-073,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_1,01_Executive_Brief.md,DOC-012;DOC-011,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_1,02_Opportunity_and_Validation.md,DOC-003;DOC-005;DOC-008;DOC-007,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_2,03_Business_Model.md,DOC-013,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_2,04_Business_Plan.md,DOC-014,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_2,05_Product_and_UX_Blueprint.md,DOC-016;DOC-017;DOC-018,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_3,06_Technical_Build_Packet.md,DOC-024;DOC-026;DOC-032;DOC-033;DOC-030,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_4,07_Market_and_Competition.md,DOC-009;DOC-010,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_4,08_Monetization_and_Financials.md,DOC-019;DOC-037;DOC-038;DOC-039,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_4,appendices/C_Financial_Assumptions.md,DOC-036;DOC-040,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_4,09_Go_to_Market.md,DOC-020,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_5,10_Pitch_Deck.md,DOC-042,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_5,11_Fundraising_and_Grants.md,DOC-041;DOC-043;DOC-039,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_5,12_Partnership_and_Contact_Map.md,DOC-022;DOC-021,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_5,13_Outreach_Materials.md,DOC-080,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_6,14_Risk_and_Compliance.md,DOC-065;DOC-031;DOC-029;DOC-058,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_6,15_Execution_Roadmap.md,DOC-077;DOC-067;DOC-068,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_6,16_AI_Agent_Instructions.md,DOC-081,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_6,appendices/D_Decision_Log.md,DOC-066;DOC-076,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_7,scripts/check_packet.py JSON Report,DOC-075,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_7,99_Open_Items_Summary.md,DOC-076;DOC-072;DOC-040,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED
+phase_7,final ZIP package,DOC-079,True,SPEC_CAPTURED_NOT_RUNTIME_TESTED

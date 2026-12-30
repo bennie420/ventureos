@@ -1,0 +1,22 @@
+{
+  "snapshot_dir": "C:\\Users\\ben\\Documents\\nturresos\\original_skill_snapshot",
+  "passed": true,
+  "definition_count": 81,
+  "canonical_artifact_count": 25,
+  "core_file_count": 17,
+  "appendix_count": 5,
+  "has_terminal_summary": true,
+  "has_qa_report": true,
+  "has_zip_package": true,
+  "retry_limit": 2,
+  "check_packet_exists": true,
+  "financial_reconciliation_exists": true,
+  "file_sha256_map": {
+    "VENTUREOS_MASTER_DOCUMENT_REGISTRY_v1.1.json": "9e04d1a17174c2ba2323bb6aebc27c42d33fddeb4d28aff0cf9ad342f13b55f9",
+    "CANONICAL_SKILL_ARTIFACT_CONTRACT.json": "ecac1830ac6d685163f481db60e7de63c0207e353e4609aef9146c59babdcf5a",
+    "scripts/check_packet.py": "e8b84ea9bfd9e9555497ad4857c38621667d99f41f7d1152abfe30ae2a0a0f7b",
+    "references/financial-reconciliation.md": "c98b7e1f3fdb3ce9722463883928c65bcab320d730f6c5c7bdeeeb516ebb190e",
+    "SKILL.md": "d74db68832da1667458afe6dbcc671a0e49731ac3e5d8dae15b873f8a9448eb6"
+  },
+  "errors": []
+}

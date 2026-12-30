@@ -1,0 +1,7 @@
+{
+  "generated_at": "2026-12-30T11:06:51.307653+00:00",
+  "non_critic_invaded_reserve_blocked": true,
+  "error_message": "Non-Critic team 'research' attempted to consume reserved Critic budget (701 > 700).",
+  "critic_reserve_usable": true,
+  "final_global_used": 900
+}

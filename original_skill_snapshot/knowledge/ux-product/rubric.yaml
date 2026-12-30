@@ -1,0 +1,26 @@
+domain: "ux-product"
+playbook_id: "PB-UX"
+target_files:
+  - "02_Opportunity_and_Validation.md"
+  - "05_Product_and_UX_Blueprint.md"
+
+required_playbook_refs:
+  - "PB-UX-01"
+  - "PB-UX-02"
+  - "PB-UX-03"
+  - "PB-UX-04"
+  - "PB-UX-05"
+
+structural_checks:
+  - id: "UX-S01"
+    severity: "BLOCKER"
+    description: "Must separate MVP Must/Should/Could/Not-now boundaries."
+    pattern: "(?i)(must|should|could|not now)"
+  - id: "UX-S02"
+    severity: "MAJOR"
+    description: "Must define accessibility and empty/error states."
+    pattern: "(?i)(accessibility|empty state|error state)"
+  - id: "UX-S03"
+    severity: "MAJOR"
+    description: "Must specify success and failure thresholds for experiments."
+    pattern: "(?i)(success threshold|failure threshold)"

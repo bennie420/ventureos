@@ -1,0 +1,25 @@
+domain: "fundraising-grants"
+playbook_id: "PB-FUND"
+target_files:
+  - "10_Pitch_Deck.md"
+  - "11_Fundraising_and_Grants.md"
+
+required_playbook_refs:
+  - "PB-FUND-01"
+  - "PB-FUND-02"
+  - "PB-FUND-03"
+  - "PB-FUND-04"
+
+structural_checks:
+  - id: "FUND-S01"
+    severity: "BLOCKER"
+    description: "Must tie funding range/ask to use of funds and runway."
+    pattern: "(?i)(use of funds|runway)"
+  - id: "FUND-S02"
+    severity: "MAJOR"
+    description: "Must flag unvalidated claims in pitch deck narrative."
+    pattern: "(?i)unvalidated"
+  - id: "FUND-S03"
+    severity: "MAJOR"
+    description: "Must assess grant eligibility and diligence gaps."
+    pattern: "(?i)(eligibility|diligence)"
