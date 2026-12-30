@@ -4,3 +4,6 @@
 *.db-wal
 *.db-shm
 .env
+
+scratch_m003_packet/
+scratch_m004_live/
