@@ -40,4 +40,4 @@
   - `critic_defects_and_remediation.json` (`distinct_artifact_sha256_count: 2`)
   - `endcap_xr_pilot_02_Opportunity_and_Validation.md` (offline deterministic ADK run output)
   - `snapshot_integrity_report.json` (`immutable_verified: true`, `58` files)
-  - `local_model_usage.json` (honest local Ollama `LOCAL-01..LOCAL-10` execution ledger)
+  - `local_model_usage.json` (honest Ollama `0.40.26` probes for `gemma4:12b`, `qwen2.5:7b`, `hermes3:8b`, `qwen2.5:3b`, `phi4-mini:latest` — all timed out with empty `ollama ps`; `LOCAL-01` & `LOCAL-10` PASS)

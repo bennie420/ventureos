@@ -4,12 +4,13 @@ Nothing below is masked or marked `PASS`.
 
 ## Environment / Local-Model Limitations (Honest Findings)
 
-1. **Local Ollama `gemma4:12b` Inference Timeout (Open — Infrastructure/Hardware):**
-   - `ollama list` confirms `gemma4:12b` (`6114515d63c1`, `8.0 GB`) is installed and `/api/tags` responds cleanly (`LOCAL-01` **PASS**).
-   - `nvidia-smi` is not present/recognized on this host, and `ollama ps` remained empty throughout execution.
-   - A direct `POST http://localhost:11434/api/chat` (`num_ctx=4096`, prompt `"Reply OK"`) timed out after **`105,451 ms`**.
-   - Consequently, `LOCAL-02` and `LOCAL-03` **FAILED** on timeout, and `LOCAL-04..LOCAL-09` were halted to avoid unproductive 15+ minute hangs (`BLOCKED_BY_LOCAL_OLLAMA_INFERENCE_TIMEOUT`).
-   - **Remediation options:** (a) Enable GPU offload / increase available VRAM for `gemma4:12b`, (b) re-run `evals/test_m004_live.py` with a smaller installed model (e.g. `qwen2.5:7b` or `phi4-mini`), or (c) separately authorize cloud Gemini (`OD-05`).
+1. **Ollama `0.40.26` Host Inference Hang Across All Probed Models (Open — Infrastructure/Backend):**
+   - `ollama list` confirms `gemma4:12b` (`8.0 GB`), `qwen2.5:7b` (`4.7 GB`), `hermes3:8b` (`4.7 GB`), `qwen2.5:3b` (`1.9 GB`), and `phi4-mini:latest` (`2.5 GB`) are installed, and `/api/tags` + `/api/version` (`0.40.26`) respond cleanly (`LOCAL-01` **PASS**).
+   - Host GPU hardware: **`Intel(R) Arc(TM) A770 Graphics`** + **`AMD Radeon(TM) Graphics`** (`nvidia-smi` unavailable). `ollama ps` remained **empty** throughout every probe.
+   - Raw `POST http://localhost:11434/api/chat` (`"Reply OK"`, `num_ctx=4096`) timed out on **all 5 models**: `gemma4:12b` (`105,451 ms`), `qwen2.5:7b` (`47,359 ms`), `hermes3:8b` (`46,035 ms`), `qwen2.5:3b` (`45,012 ms`), `phi4-mini:latest` (`45,015 ms`).
+   - This proves the failure is an **Ollama daemon/runner backend initialization hang** (not a `gemma4:12b`-only VRAM limit). The user's Ollama daemon was not killed/restarted.
+   - Consequently, `LOCAL-02` and `LOCAL-03` **FAILED** on timeout, `LOCAL-04..LOCAL-09` remain **BLOCKED**, and `LOCAL-10` **PASSED** (`24.43s`).
+   - **Remediation options:** (a) Inspect `%LOCALAPPDATA%\Ollama\server.log`, restart Ollama, and verify Intel Arc A770 Vulkan vs CPU (`OLLAMA_NUM_GPU=0`), then re-run `evals/test_m004_live.py` with `VENTUREOS_OLLAMA_MODEL`, or (b) separately authorize cloud Gemini (`OD-05`).
 
 ## Architectural / Scope Items Deferred Outside M004-R
 

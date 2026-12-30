@@ -1,25 +1,31 @@
 {
-  "model": "ollama_chat/gemma4:12b",
   "api_base": "http://localhost:11434",
+  "ollama_version": "0.40.26",
+  "ollama_pid": 51456,
   "cloud_gemini_disabled": true,
-  "ollama_ps_observed": "EMPTY (no loaded model; nvidia-smi not found on host)",
-  "direct_api_chat_probe": {
-    "url": "http://localhost:11434/api/chat",
-    "num_ctx": 4096,
-    "prompt": "Reply OK",
-    "latency_ms": 105451,
-    "result": "TIMEOUT: The operation has timed out"
-  },
+  "gpu_hardware": [
+    {"name": "Intel(R) Arc(TM) A770 Graphics", "driver_version": "32.0.101.8974", "adapter_ram_reported": 4293918720},
+    {"name": "AMD Radeon(TM) Graphics", "driver_version": "32.0.21045.35002", "adapter_ram_reported": 536870912}
+  ],
+  "ollama_ps_observed": "EMPTY across every probe and eval attempt",
+  "raw_api_chat_probes": [
+    {"model": "gemma4:12b", "size": "8.0 GB", "num_ctx": 4096, "status": "TIMEOUT", "latency_ms": 105451, "error": "The operation has timed out"},
+    {"model": "qwen2.5:7b", "size": "4.7 GB", "num_ctx": 4096, "keep_alive": "10m", "status": "TIMEOUT", "latency_ms": 47359, "error": "The operation has timed out"},
+    {"model": "hermes3:8b", "size": "4.7 GB", "num_ctx": 4096, "keep_alive": "10m", "status": "TIMEOUT", "latency_ms": 46035, "error": "The operation has timed out"},
+    {"model": "qwen2.5:3b", "size": "1.9 GB", "num_ctx": 4096, "keep_alive": "10m", "status": "TIMEOUT", "latency_ms": 45012, "error": "The request was aborted: The operation has timed out."},
+    {"model": "phi4-mini:latest", "size": "2.5 GB", "num_ctx": 4096, "keep_alive": "10m", "status": "TIMEOUT", "latency_ms": 45015, "error": "The request was aborted: The operation has timed out."}
+  ],
+  "root_cause": "Ollama 0.40.26 daemon/runner fails to load or respond for ALL tested models (1.9 GB to 8.0 GB), indicating a host Ollama backend/GPU-init hang (Intel Arc A770 / AMD iGPU / stuck daemon) rather than a gemma4:12b-only VRAM limit.",
   "results": [
-    {"test_id": "LOCAL-01", "status": "PASS", "note": "Ollama /api/tags reachable, gemma4:12b installed (8.0 GB, ID 6114515d63c1), ADK_CLOUD_GEMINI raises PermissionError"},
-    {"test_id": "LOCAL-02", "status": "FAIL", "note": "gemma4:12b inference timed out"},
-    {"test_id": "LOCAL-03", "status": "FAIL", "note": "gemma4:12b inference timed out"},
-    {"test_id": "LOCAL-04", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
-    {"test_id": "LOCAL-05", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
-    {"test_id": "LOCAL-06", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
-    {"test_id": "LOCAL-07", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
-    {"test_id": "LOCAL-08", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
-    {"test_id": "LOCAL-09", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-01", "status": "PASS", "model": "ollama_chat/gemma4:12b", "note": "Ollama /api/tags reachable, gemma4:12b installed (8.0 GB), ADK_CLOUD_GEMINI raises PermissionError"},
+    {"test_id": "LOCAL-02", "status": "FAIL", "model": "ollama_chat/gemma4:12b", "note": "gemma4:12b inference timed out"},
+    {"test_id": "LOCAL-03", "status": "FAIL", "model": "ollama_chat/gemma4:12b", "note": "gemma4:12b inference timed out"},
+    {"test_id": "LOCAL-04", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
+    {"test_id": "LOCAL-05", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
+    {"test_id": "LOCAL-06", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
+    {"test_id": "LOCAL-07", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
+    {"test_id": "LOCAL-08", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
+    {"test_id": "LOCAL-09", "status": "BLOCKED", "note": "All 5 probed models timed out on raw /api/chat (ollama ps remained empty)"},
     {"test_id": "LOCAL-10", "status": "PASS", "note": "Passed in 24.43s: spoofed PASS blocked, missing token usage stored as None"}
   ]
 }

@@ -9,7 +9,7 @@
 - [x] **Zero `PYTEST_CURRENT_TEST` short-circuits** and zero production synthetic hooks (`simulate_missing_output`, `inject_defects`, `inject_critic_defects`)
 - [x] **`original_skill_snapshot/` immutability verified** (`58` files, aggregate SHA-256 `eb187f1d56e1b0ec0d5b34529b0755598462668a28693c60bb0c530de9f3d9da`)
 - [x] **Prior misleading `m004_acceptance/` packet quarantined** via `SUPERSEDED_BY_M004R.md` (originals preserved unmodified)
-- [x] **Local Ollama probe executed honestly** (`LOCAL-01` PASS, `LOCAL-10` PASS; `LOCAL-02..03` timed out on `gemma4:12b` without GPU acceleration; `LOCAL-04..09` blocked by timeout — zero cloud fallback)
+- [x] **Local Ollama probes executed honestly (zero cloud fallback):** `LOCAL-01` PASS, `LOCAL-10` PASS; **all 5 installed models timed out on raw `/api/chat`** (`gemma4:12b` `105,451 ms`, `qwen2.5:7b` `47,359 ms`, `hermes3:8b` `46,035 ms`, `qwen2.5:3b` `45,012 ms`, `phi4-mini:latest` `45,015 ms`) with empty `ollama ps` on Ollama `0.40.26` (`Intel Arc A770` + `AMD Radeon` host) — `LOCAL-02..03` FAIL, `LOCAL-04..09` BLOCKED.
 - [ ] **Founder sign-off on local inference hardware / smaller model / cloud authorization (`OD-05`)**
 - [ ] **Founder sign-off on `VOS-012`** (keep `packet_checker.py` supplemental wrapper vs versioned snapshot addendum)
 - [ ] **Founder sign-off on `VOS-010`** (promote optional `REPORT_SPECIALISTS` to core or keep risk/domain-gated)
