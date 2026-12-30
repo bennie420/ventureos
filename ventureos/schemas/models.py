@@ -45,6 +45,95 @@ class EvidenceMaturity(str, Enum):
     UNKNOWN = "UNKNOWN"
 
 
+class EvidenceClassification(str, Enum):
+    """Canonical claim evidence classification aligned with qa/evidence_gate.py."""
+
+    VERIFIED = "VERIFIED"
+    FOUNDER_INPUT = "FOUNDER_INPUT"
+    ASSUMED = "ASSUMED"
+    UNKNOWN = "UNKNOWN"
+    CONFLICTED = "CONFLICTED"
+
+
+_MATURITY_TO_CLASSIFICATION: Dict[EvidenceMaturity, EvidenceClassification] = {
+    EvidenceMaturity.VERIFIED: EvidenceClassification.VERIFIED,
+    EvidenceMaturity.SUPPORTED: EvidenceClassification.ASSUMED,
+    EvidenceMaturity.INFERRED: EvidenceClassification.ASSUMED,
+    EvidenceMaturity.ASSUMED: EvidenceClassification.ASSUMED,
+    EvidenceMaturity.UNKNOWN: EvidenceClassification.UNKNOWN,
+}
+
+_CLASSIFICATION_TO_MATURITY: Dict[EvidenceClassification, EvidenceMaturity] = {
+    EvidenceClassification.VERIFIED: EvidenceMaturity.VERIFIED,
+    EvidenceClassification.FOUNDER_INPUT: EvidenceMaturity.SUPPORTED,
+    EvidenceClassification.ASSUMED: EvidenceMaturity.ASSUMED,
+    EvidenceClassification.UNKNOWN: EvidenceMaturity.UNKNOWN,
+    EvidenceClassification.CONFLICTED: EvidenceMaturity.UNKNOWN,
+}
+
+
+def map_maturity_to_classification(
+    maturity: EvidenceMaturity | EvidenceClassification | str,
+    *,
+    is_founder_input: bool = False,
+    is_conflicted: bool = False,
+) -> EvidenceClassification:
+    """Map EvidenceMaturity (or raw classification string) to canonical EvidenceClassification.
+
+    Governance invariants:
+    - Never erases CONFLICTED (explicit flag or string always wins).
+    - Never silently upgrades FOUNDER_INPUT or SUPPORTED to VERIFIED.
+    - Never attributes non-founder SUPPORTED claims to FOUNDER_INPUT unless flagged.
+    """
+    if is_conflicted:
+        return EvidenceClassification.CONFLICTED
+    if isinstance(maturity, EvidenceClassification):
+        if maturity == EvidenceClassification.CONFLICTED:
+            return EvidenceClassification.CONFLICTED
+        if is_founder_input and maturity != EvidenceClassification.VERIFIED:
+            return EvidenceClassification.FOUNDER_INPUT
+        return maturity
+
+    raw = maturity.value if isinstance(maturity, EvidenceMaturity) else str(maturity).strip().upper()
+    if raw == EvidenceClassification.CONFLICTED.value:
+        return EvidenceClassification.CONFLICTED
+    if is_founder_input or raw == EvidenceClassification.FOUNDER_INPUT.value:
+        return EvidenceClassification.FOUNDER_INPUT
+    try:
+        mat = EvidenceMaturity(raw)
+    except ValueError as exc:
+        raise ValueError(f"Unknown evidence maturity or classification: {maturity!r}") from exc
+    return _MATURITY_TO_CLASSIFICATION[mat]
+
+
+def map_classification_to_maturity(
+    classification: EvidenceClassification | str,
+    *,
+    strict_conflict: bool = False,
+) -> EvidenceMaturity:
+    """Map canonical EvidenceClassification to EvidenceMaturity.
+
+    Governance invariants:
+    - FOUNDER_INPUT maps to SUPPORTED (never upgraded to VERIFIED).
+    - CONFLICTED maps to UNKNOWN (never upgraded) unless strict_conflict=True raises ValueError.
+      Callers MUST persist EvidenceClassification losslessly alongside maturity so CONFLICTED
+      is never erased on round-trip.
+    """
+    if isinstance(classification, EvidenceClassification):
+        cls = classification
+    else:
+        raw = str(classification).strip().upper()
+        try:
+            cls = EvidenceClassification(raw)
+        except ValueError as exc:
+            raise ValueError(f"Unknown EvidenceClassification: {classification!r}") from exc
+    if cls == EvidenceClassification.CONFLICTED and strict_conflict:
+        raise ValueError(
+            "Cannot losslessly downgrade CONFLICTED EvidenceClassification to EvidenceMaturity."
+        )
+    return _CLASSIFICATION_TO_MATURITY[cls]
+
+
 class QAStatus(str, Enum):
     NOT_RUN = "NOT_RUN"
     PASS = "PASS"
@@ -205,7 +294,7 @@ class SourceDocument(BaseModel):
     path: str
     sha256: str
     size_bytes: int
-    extraction_status: str = "INGESTED"  # INGESTED | EXCLUDED | ERROR
+    extraction_status: str = "INGESTED"  # INGESTED | EXCLUDED | EXTRACTION_REQUIRED | ERROR
     exclusion_reason: Optional[str] = None
     ingested_at: str = Field(default_factory=utc_now_iso)
 
@@ -227,8 +316,8 @@ class VentureClassification(BaseModel):
 class ManifestItem(BaseModel):
     project_id: str
     document_id: str
-    definition_version: str
-    phase: str
+    definition_version: str = ""
+    phase: str = ""
     applicability: SelectionValue
     reason: str
     override_actor: Optional[str] = None
@@ -278,9 +367,14 @@ class ScopeGateResult(BaseModel):
     manifest_version: int
     deterministic_status: QAStatus
     critic_interface_status: str = "INTERFACE_ONLY_NOT_AI_REVIEW"
+    artifact_sha256: Optional[str] = None
     defects: List[QADefect] = Field(default_factory=list)
     open_questions: List[str] = Field(default_factory=list)
     checked_at: str = Field(default_factory=utc_now_iso)
+
+
+QAVerdict = ScopeGateResult
+ScopeValidationResult = ScopeGateResult
 
 
 class EventRecord(BaseModel):
@@ -289,3 +383,65 @@ class EventRecord(BaseModel):
     actor: str
     action: str
     payload: Dict[str, Any] = Field(default_factory=dict)
+
+
+class ClaimRecord(BaseModel):
+    project_id: str
+    claim_id: str
+    phase: str = "phase_0"
+    text: str
+    classification: EvidenceClassification = EvidenceClassification.UNKNOWN
+    source_ref: Optional[str] = None
+    citation_id: Optional[str] = None
+    passage_sha256: Optional[str] = None
+    is_quantitative: bool = False
+    conflicts_with: List[str] = Field(default_factory=list)
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class AssumptionRecord(BaseModel):
+    project_id: str
+    assumption_id: str
+    statement: str
+    basis: str = ""
+    impact: str = "MEDIUM"
+    validation_method: str = ""
+    owner: str = "researcher"
+    status: str = "OPEN"  # OPEN | VALIDATED | INVALIDATED | DEFERRED
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class LockedFactRecord(BaseModel):
+    project_id: str
+    fact_id: str
+    version: int = 1
+    payload: Dict[str, Any] = Field(default_factory=dict)
+    payload_sha256: str = ""
+    locked_at: str = Field(default_factory=utc_now_iso)
+
+
+class CheckpointRecord(BaseModel):
+    project_id: str
+    session_id: str
+    invocation_id: str = ""
+    node_name: str
+    attempt: int = 1
+    status: str = "PENDING"
+    artifact_sha256: Optional[str] = None
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class BudgetLedgerRecord(BaseModel):
+    id: Optional[int] = None
+    project_id: str
+    team_name: str
+    role_key: str
+    invocation_id: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    total_tokens: int = 0
+    estimated_cost_usd: float = 0.0
+    latency_ms: float = 0.0
+    model_id: str = ""
+    idempotency_key: str
+    created_at: str = Field(default_factory=utc_now_iso)

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ventureos"
+version = "0.4.0rc1"
+description = "VentureOS governed multi-agent startup planning pipeline (M004-R ADK 2.0 migration)"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk==2.17.1",
+    "google-genai==3.12.0",
+    "pydantic==2.13.4",
+    "sqlalchemy==2.0.52",
+    "aiosqlite==0.22.1",
+    "pyyaml==6.0.3",
+    "litellm==1.96.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["ventureos*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = [
+    "evals",
+    "original_skill_snapshot",
+    "scratch_m003_packet",
+    "scratch_m004_live",
+    "m004_acceptance",
+    "m004r_acceptance",
+]
+addopts = "-ra"
+filterwarnings = ["default"]

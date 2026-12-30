@@ -1,4 +1,8 @@
-"""Executable deterministic Skill Contracts (M003 v1.1)."""
+"""Executable deterministic Skill Contracts (M003/M004-R).
+
+Fail-closed by default: no synthetic PASS handler or test simulation hook is shipped
+in production code. Callers and tests must register explicit SkillHandler functions.
+"""
 
 from __future__ import annotations
 
@@ -14,6 +18,7 @@ EXECUTABLE_SKILLS = {
     "evidence_classification",
     "citation_validation",
     "document_planning",
+    "structured_markdown_authoring",
     "fact_mutation_check",
     "artifact_quality_review",
     "scope_contract_validation",
@@ -42,25 +47,6 @@ class SkillExecutionResult(BaseModel):
 SkillHandler = Callable[[SkillExecutionRequest], SkillExecutionResult]
 
 
-def _default_handler(req: SkillExecutionRequest) -> SkillExecutionResult:
-    if req.payload.get("simulate_missing_output"):
-        return SkillExecutionResult(
-            skill_id=req.skill_id,
-            skill_version=req.skill_version,
-            status="FAIL",
-            output_artifact_ids=[],
-            defects=[f"Mandatory output missing for skill '{req.skill_id}'."],
-        )
-    out_ids = list(req.payload.get("output_artifact_ids", [f"{req.skill_id}:output"]))
-    return SkillExecutionResult(
-        skill_id=req.skill_id,
-        skill_version=req.skill_version,
-        status="PASS",
-        output_artifact_ids=out_ids,
-        defects=[],
-    )
-
-
 class SkillExecutor:
     """Validates registration, role authorization, inputs, outputs, and runs handlers."""
 
@@ -70,9 +56,13 @@ class SkillExecutor:
         handlers: Dict[str, SkillHandler] | None = None,
     ) -> None:
         self.registry = registry or SkillRegistry()
-        self.handlers: Dict[str, SkillHandler] = handlers or {
-            sid: _default_handler for sid in EXECUTABLE_SKILLS
-        }
+        self.handlers: Dict[str, SkillHandler] = dict(handlers) if handlers is not None else {}
+
+    def register_handler(self, skill_id: str, handler: SkillHandler) -> None:
+        """Explicitly register a real handler for a registered skill ID."""
+        if self.registry.get(skill_id) is None:
+            raise ValueError(f"Cannot register handler for unregistered skill: '{skill_id}'.")
+        self.handlers[skill_id] = handler
 
     def execute(self, request: SkillExecutionRequest) -> SkillExecutionResult:
         skill = self.registry.get(request.skill_id)
@@ -90,7 +80,11 @@ class SkillExecutor:
                 skill_id=request.skill_id,
                 skill_version=skill.version,
                 status="BLOCKED",
-                defects=[f"Skill '{request.skill_id}' is registered but not executable in M003."],
+                output_artifact_ids=[],
+                defects=[
+                    "NO_SKILL_HANDLER_REGISTERED: "
+                    f"Skill '{request.skill_id}' has no registered execution handler."
+                ],
             )
 
         result = handler(request)

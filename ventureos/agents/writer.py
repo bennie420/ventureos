@@ -1,10 +1,116 @@
-"""Tier 3a — Document Planner and Writer deterministic adapters."""
+"""Tier 3a — Document Planner and Writer deterministic adapters (M002/M004-R)."""
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from ventureos.agents.base import AgentResult, AgentTask, GovernanceViolationError
+
+
+def bind_grounded_evidence(
+    claims: List[Dict[str, Any]],
+    citations: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Bind Writer claim statements strictly to verified/known Blackboard citations.
+
+    Never fabricates citations: claims citing an unknown citation_id are rejected
+    into `unverified_claims`, and unsourced claims remain labeled UNKNOWN/ASSUMED.
+    """
+    citations_by_id: Dict[str, Dict[str, Any]] = {
+        str(c["citation_id"]): c for c in citations if c.get("citation_id")
+    }
+    grounded_lines: List[str] = []
+    unverified_claims: List[Dict[str, Any]] = []
+    used_citation_ids: List[str] = []
+
+    for claim in claims:
+        claim_id = str(claim.get("claim_id", "CLM-UNKNOWN"))
+        raw_grade = str(claim.get("evidence_class") or claim.get("classification") or "UNKNOWN")
+        text = str(claim.get("text", "")).strip()
+        claim_cits = [str(cid) for cid in claim.get("citation_ids", []) if cid]
+        if claim.get("citation_id") and str(claim["citation_id"]) not in claim_cits:
+            claim_cits.append(str(claim["citation_id"]))
+
+        missing_cits = [cid for cid in claim_cits if cid not in citations_by_id]
+        if missing_cits:
+            unverified_claims.append(
+                {
+                    "claim_id": claim_id,
+                    "reason": f"UNKNOWN_CITATION_REFERENCE: {', '.join(missing_cits)}",
+                    "evidence_class": "UNKNOWN",
+                    "text": text,
+                }
+            )
+            grounded_lines.append(
+                f"- `{claim_id}` [UNKNOWN] (Citations: NONE; rejected unknown ref "
+                f"{', '.join(missing_cits)}): {text}"
+            )
+            continue
+
+        if not claim_cits and raw_grade == "VERIFIED":
+            unverified_claims.append(
+                {
+                    "claim_id": claim_id,
+                    "reason": "VERIFIED_CLAIM_MISSING_CITATION",
+                    "evidence_class": "UNKNOWN",
+                    "text": text,
+                }
+            )
+            grounded_lines.append(f"- `{claim_id}` [UNKNOWN] (Citations: NONE): {text}")
+            continue
+
+        cit_label = ", ".join(claim_cits) if claim_cits else "NONE"
+        used_citation_ids.extend(claim_cits)
+        grounded_lines.append(f"- `{claim_id}` [{raw_grade}] (Citations: {cit_label}): {text}")
+
+    return {
+        "grounded_lines": grounded_lines,
+        "used_citation_ids": sorted(set(used_citation_ids)),
+        "unverified_claims": unverified_claims,
+    }
+
+
+def render_grounded_draft(
+    doc_id: str,
+    structure_prep: Dict[str, Any],
+    claims: List[Dict[str, Any]],
+    citations: List[Dict[str, Any]],
+    challenges: Optional[List[Dict[str, Any]]] = None,
+) -> str:
+    """Combine a Wave 1 structure skeleton with Blackboard-verified Wave 2 evidence."""
+    bound = bind_grounded_evidence(claims, citations)
+    title = str(structure_prep.get("title") or doc_id)
+    evidence_block = (
+        "\n".join(bound["grounded_lines"])
+        if bound["grounded_lines"]
+        else "- No claims supplied (`UNKNOWN`)."
+    )
+
+    lines = [
+        f"# {title}",
+        "",
+        f"- **Document ID:** `{doc_id}`",
+        "- **Status:** `DRAFT_PENDING_QA`",
+        f"- **Citations Used:** {', '.join(bound['used_citation_ids']) if bound['used_citation_ids'] else 'NONE'}",
+        "",
+        "## Evidence & Claims Basis",
+        evidence_block,
+        "",
+    ]
+    if challenges:
+        lines.append("## Opposing Views & Risks")
+        for ch in challenges:
+            lines.append(
+                f"- [OPPOSING_VIEW] `{ch.get('claim_id', 'CLM-UNKNOWN')}`: "
+                f"{ch.get('challenge', '')}"
+            )
+        lines.append("")
+    if bound["unverified_claims"]:
+        lines.append("## Unverified Claims & Gaps")
+        for gap in bound["unverified_claims"]:
+            lines.append(f"- `{gap['claim_id']}` [{gap['reason']}]: {gap['text']}")
+        lines.append("")
+    return "\n".join(lines)
 
 
 class DocumentPlannerAdapter:
@@ -77,7 +183,7 @@ class WriterAdapter:
             task_id=task.task_id,
             expert_id=self.expert_id,
             role_key=self.role_key,
-            skill_id=task.skill_id or "phase_0_drafting",
+            skill_id=task.skill_id or "structured_markdown_authoring",
             runtime_mode=self.runtime_mode,
             status="COMPLETED",
             outputs={"artifacts": artifacts, "approval_status": "DRAFT_PENDING_QA"},

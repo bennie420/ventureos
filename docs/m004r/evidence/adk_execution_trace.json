@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-30T19:22:46.781050+00:00",
+  "runtime_mode": "LOCAL_DETERMINISTIC_SCRIPTED_BASELLM",
+  "app_name": "ventureos_m004r",
+  "workflow_name": "ventureos_m004r_workflow",
+  "resumable": true,
+  "wave1_overlap_verified": true,
+  "calls": [
+    {
+      "agent_name": "executive_director",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286967.3933356,
+      "end_ts": 286967.3951476,
+      "response_schema": "ExecutivePlan",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"risk_flags\": [], \"source_ids\": [\"SRC-175C69A3\"]}",
+      "response_excerpt": "FunctionCall(finish_task, {\"delegated_planners\": [\"research_planner\", \"report_planner\", \"judge_orchestrator\"], \"notes\": \"\", \"objective\": \"Validate Endcap XR opportunity strictly from curated sources.\", \"phase\": \"phase_1\", \"project_id\": \"end"
+    },
+    {
+      "agent_name": "research_planner",
+      "mode": "single_turn",
+      "attempt": 1,
+      "start_ts": 286968.6742769,
+      "end_ts": 286968.6749619,
+      "response_schema": "ResearchWaveOutput",
+      "has_function_calls": false,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"active_specialists\": [\"market_researcher\", \"competitive_analyst\", \"technical_researcher\", \"opposing_view\", \"fact_checker\"], \"available_sources\": [\"SRC-175C69A3\"]}",
+      "response_excerpt": "{\"project_id\":\"endcap-xr-m004r-evidence\",\"phase\":\"phase_1\",\"findings\":[{\"finding_id\":\"FND-PLAN-001\",\"claim_id\":\"CLM-001\",\"specialist_role\":\"research_planner\",\"statement\":\"Q2 pilot across 10 stores.\",\"classification\":\"FOUNDER_INPUT\",\"source_"
+    },
+    {
+      "agent_name": "report_planner",
+      "mode": "single_turn",
+      "attempt": 1,
+      "start_ts": 286968.6718541,
+      "end_ts": 286968.6950943,
+      "response_schema": "StructurePrepOutput",
+      "has_function_calls": false,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"doc_id\": \"DOC-010\", \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"canonical_skeleton\": {\"doc_id\": \"DOC-010\", \"team_key\": \"business_strategy\", \"title\": \"DOC-010\",",
+      "response_excerpt": "{\"project_id\":\"endcap-xr-m004r-evidence\",\"phase\":\"phase_1\",\"planned_artifacts\":[\"02_Opportunity_and_Validation.md\"],\"section_outline\":{\"02_Opportunity_and_Validation.md\":[\"Verified/Provided Facts\",\"Known Risks\",\"Open Unknowns\"]},\"placeholde"
+    },
+    {
+      "agent_name": "market_researcher",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286969.5005328,
+      "end_ts": 286969.5010651,
+      "response_schema": "SpecialistFinding",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"specialist\": \"market_researcher\", \"available_sources\": [\"SRC-175C69A3\"], \"wave_summary\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"findings\": [{\"fi",
+      "response_excerpt": "FunctionCall(finish_task, {\"citation_id\": \"CIT-001\", \"claim_id\": \"CLM-001\", \"classification\": \"FOUNDER_INPUT\", \"confidence_note\": \"\", \"finding_id\": \"FND-MKT-001\", \"is_quantitative\": false, \"metadata\": {}, \"passage_sha256\": null, \"source_id\""
+    },
+    {
+      "agent_name": "competitive_analyst",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286970.9513162,
+      "end_ts": 286970.9517905,
+      "response_schema": "SpecialistFinding",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"specialist\": \"competitive_analyst\", \"available_sources\": [\"SRC-175C69A3\"], \"wave_summary\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"findings\": [{\"",
+      "response_excerpt": "FunctionCall(finish_task, {\"citation_id\": null, \"claim_id\": \"CLM-002\", \"classification\": \"UNKNOWN\", \"confidence_note\": \"\", \"finding_id\": \"FND-COMPETITIVE_ANALYST\", \"is_quantitative\": false, \"metadata\": {}, \"passage_sha256\": null, \"source_id"
+    },
+    {
+      "agent_name": "technical_researcher",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286971.6560928,
+      "end_ts": 286971.6564974,
+      "response_schema": "SpecialistFinding",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"specialist\": \"technical_researcher\", \"available_sources\": [\"SRC-175C69A3\"], \"wave_summary\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"findings\": [{",
+      "response_excerpt": "FunctionCall(finish_task, {\"citation_id\": null, \"claim_id\": \"CLM-002\", \"classification\": \"UNKNOWN\", \"confidence_note\": \"\", \"finding_id\": \"FND-TECHNICAL_RESEARCHER\", \"is_quantitative\": false, \"metadata\": {}, \"passage_sha256\": null, \"source_i"
+    },
+    {
+      "agent_name": "opposing_view",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286972.2470296,
+      "end_ts": 286972.2474733,
+      "response_schema": "SpecialistFinding",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"specialist\": \"opposing_view\", \"available_sources\": [\"SRC-175C69A3\"], \"wave_summary\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"findings\": [{\"findin",
+      "response_excerpt": "FunctionCall(finish_task, {\"citation_id\": \"CIT-002\", \"claim_id\": \"CLM-003\", \"classification\": \"FOUNDER_INPUT\", \"confidence_note\": \"\", \"finding_id\": \"FND-OPP-001\", \"is_quantitative\": false, \"metadata\": {}, \"passage_sha256\": null, \"source_id\""
+    },
+    {
+      "agent_name": "fact_checker",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286972.9927198,
+      "end_ts": 286972.9931361,
+      "response_schema": "SpecialistFinding",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"specialist\": \"fact_checker\", \"available_sources\": [\"SRC-175C69A3\"], \"wave_summary\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"findings\": [{\"finding",
+      "response_excerpt": "FunctionCall(finish_task, {\"citation_id\": null, \"claim_id\": \"CLM-002\", \"classification\": \"UNKNOWN\", \"confidence_note\": \"\", \"finding_id\": \"FND-FACT_CHECKER\", \"is_quantitative\": false, \"metadata\": {}, \"passage_sha256\": null, \"source_id\": null"
+    },
+    {
+      "agent_name": "writer",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286976.7949201,
+      "end_ts": 286976.795549,
+      "response_schema": "GroundedDraftOutput",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"attempt\": 1, \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"structure_prep\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"planned_artifacts\": [",
+      "response_excerpt": "FunctionCall(finish_task, {\"approval_status\": \"DRAFT_PENDING_QA\", \"artifact_sha256_map\": {\"02_Opportunity_and_Validation.md\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\"}, \"artifacts\": {\"02_Opportunity_and_Validation."
+    },
+    {
+      "agent_name": "editor",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286977.7506011,
+      "end_ts": 286977.7511585,
+      "response_schema": "GroundedDraftOutput",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"attempt\": 1, \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"writer_draft\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"artifacts\": {\"02_Opport",
+      "response_excerpt": "FunctionCall(finish_task, {\"approval_status\": \"DRAFT_PENDING_QA\", \"artifact_sha256_map\": {\"02_Opportunity_and_Validation.md\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\"}, \"artifacts\": {\"02_Opportunity_and_Validation."
+    },
+    {
+      "agent_name": "judge_critic",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286979.1800945,
+      "end_ts": 286979.1807386,
+      "response_schema": "CriticVerdict",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"artifact_sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\", \"attempt\": 1, \"active_critic_s",
+      "response_excerpt": "FunctionCall(finish_task, {\"artifact_path\": null, \"artifact_sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\", \"attempt_number\": 1, \"checked_artifacts\": [], \"created_at\": \"2026-12-30T19:22:36.357043+00:00\", \"critic"
+    },
+    {
+      "agent_name": "report_remediation",
+      "mode": "task",
+      "attempt": 1,
+      "start_ts": 286980.4229708,
+      "end_ts": 286980.4234692,
+      "response_schema": "GroundedDraftOutput",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"attempt\": 2, \"defects\": [{\"defect_id\": \"DEF-EV-1\", \"code\": \"OMISSION_DETECTED\", \"severity\": \"HIGH\", \"message\": \"Add explicit 90-minute battery mitigation plan.\", \"critic",
+      "response_excerpt": "FunctionCall(finish_task, {\"approval_status\": \"DRAFT_PENDING_QA\", \"artifact_sha256_map\": {\"02_Opportunity_and_Validation.md\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\"}, \"artifacts\": {\"02_Opportunity_and_Validation."
+    },
+    {
+      "agent_name": "writer",
+      "mode": "task",
+      "attempt": 2,
+      "start_ts": 286981.5776437,
+      "end_ts": 286981.5781537,
+      "response_schema": "GroundedDraftOutput",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"attempt\": 2, \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"structure_prep\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"planned_artifacts\": [",
+      "response_excerpt": "FunctionCall(finish_task, {\"approval_status\": \"DRAFT_PENDING_QA\", \"artifact_sha256_map\": {\"02_Opportunity_and_Validation.md\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\"}, \"artifacts\": {\"02_Opportunity_and_Validation."
+    },
+    {
+      "agent_name": "editor",
+      "mode": "task",
+      "attempt": 2,
+      "start_ts": 286982.4963891,
+      "end_ts": 286982.4968948,
+      "response_schema": "GroundedDraftOutput",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"attempt\": 2, \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"writer_draft\": {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"artifacts\": {\"02_Opport",
+      "response_excerpt": "FunctionCall(finish_task, {\"approval_status\": \"DRAFT_PENDING_QA\", \"artifact_sha256_map\": {\"02_Opportunity_and_Validation.md\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\"}, \"artifacts\": {\"02_Opportunity_and_Validation."
+    },
+    {
+      "agent_name": "judge_critic",
+      "mode": "task",
+      "attempt": 2,
+      "start_ts": 286985.4515543,
+      "end_ts": 286985.4520444,
+      "response_schema": "CriticVerdict",
+      "has_function_calls": true,
+      "prompt_excerpt": "[user] {\"project_id\": \"endcap-xr-m004r-evidence\", \"phase\": \"phase_1\", \"artifact_path\": \"02_Opportunity_and_Validation.md\", \"artifact_sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\", \"attempt\": 2, \"active_critic_s",
+      "response_excerpt": "FunctionCall(finish_task, {\"artifact_path\": null, \"artifact_sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\", \"attempt_number\": 2, \"checked_artifacts\": [], \"created_at\": \"2026-12-30T19:22:42.628602+00:00\", \"critic"
+    }
+  ]
+}

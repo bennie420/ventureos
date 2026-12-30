@@ -69,7 +69,7 @@ def test_t05_executive_delegates_phase_0_research(tmp_path: Path) -> None:
         out = engine.run_phase_0("endcap-xr", manifest, contract, SAMPLE_CLAIMS)
         delegated = out["executive_output"]["delegated_tasks"]
         roles = {d["role_key"] for d in delegated}
-        assert {"researcher", "opposing_view", "fact_checker"}.issubset(roles)
+        assert roles == {"research_planner", "report_planner", "judge_orchestrator"}
         assert all("questions" in d and len(d["questions"]) > 0 for d in delegated)
 
 
@@ -96,16 +96,55 @@ def test_t07_phase_skipping_rejected(tmp_path: Path) -> None:
 
 
 def test_t08_retry_cap_blocks_after_three_failures(tmp_path: Path) -> None:
+    from ventureos.agents.base import AgentResult
+    from ventureos.agents.critic import IndependentCriticAdapter
+    from ventureos.teams.models import CriticDefect, CriticVerdict
+
+    class _RejectingCriticStub(IndependentCriticAdapter):
+        """Test-harness-only Critic adapter emitting one persistent defect."""
+
+        def execute(self, task: AgentTask) -> AgentResult:
+            sha = str(task.inputs.get("artifact_sha256") or "test-sha")
+            defect = CriticDefect(
+                defect_id="DEF-TEST-001",
+                code="SYNTHETIC_DEFECT",
+                severity="HIGH",
+                message="Unresolved defect.",
+                critic_role="critic_orchestrator",
+                target_team="report_creation_team",
+                artifact_sha256=sha,
+            )
+            verdict = CriticVerdict(
+                verdict_id=f"VRD-{task.task_id}",
+                status="REVISE",
+                artifact_sha256=sha,
+                critic_role="critic_orchestrator",
+                target_team="report_creation_team",
+                defects=[defect],
+                read_only_verified=True,
+                runtime_mode="TEST_HARNESS",
+                attempt_number=int(task.inputs.get("attempt", 1)),
+                summary="Persistent test defect.",
+            )
+            return AgentResult(
+                task_id=task.task_id,
+                expert_id=self.expert_id,
+                role_key=self.role_key,
+                skill_id=task.skill_id,
+                runtime_mode="TEST_HARNESS",
+                status="REVISE",
+                outputs={
+                    "critic_verdict": verdict.model_dump(),
+                    "read_only_verified": True,
+                },
+                defects=[defect.model_dump()],
+            )
+
     db, _, contract, manifest = _setup_project(tmp_path)
     with db:
         engine = WorkflowEngine(db)
-        out = engine.run_phase_0(
-            "endcap-xr",
-            manifest,
-            contract,
-            SAMPLE_CLAIMS,
-            inject_critic_defects=[{"code": "SYNTHETIC_DEFECT", "message": "Unresolved defect."}],
-        )
+        engine.critic = _RejectingCriticStub()
+        out = engine.run_phase_0("endcap-xr", manifest, contract, SAMPLE_CLAIMS)
         assert out["status"] == "BLOCKED"
         assert out["critic_attempts"] == 3  # initial + 2 retries
         assert len(out["defects"]) == 1

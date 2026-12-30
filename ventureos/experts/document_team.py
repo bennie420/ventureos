@@ -1,12 +1,12 @@
-"""Document-specific deterministic Expert Team & Skill Resolution (M003 v1.1)."""
+"""Document-specific deterministic Expert Team & Skill Resolution (M003/M004-R)."""
 
 from __future__ import annotations
 
-from typing import Dict, List, Set
+from typing import Dict, Iterable, List, Optional, Set
 
 from pydantic import BaseModel, Field
 
-from ventureos.experts.registry import ExpertRegistry
+from ventureos.experts.registry import ExpertRegistry, select_report_specialists
 from ventureos.schemas.models import (
     CanonicalArtifactContract,
     ManifestItem,
@@ -35,10 +35,13 @@ def build_document_execution_plan(
     expert_registry: ExpertRegistry | None = None,
     skill_registry: SkillRegistry | None = None,
     extra_required_capabilities: List[str] | None = None,
+    domains: Optional[Iterable[str]] = None,
+    risk_flags: Optional[Iterable[str]] = None,
 ) -> DocumentExecutionPlan:
     """Deterministically resolve experts and skills for one document.
 
-    Does not hardcode document-specific agent assignments inside the Workflow Engine.
+    Resolves skills dynamically via SkillRegistry.activation_phases and experts via
+    ExpertRegistry (never hardcodes phase-specific skill lists inside this resolver).
     """
     exp_reg = expert_registry or ExpertRegistry()
     sk_reg = skill_registry or SkillRegistry()
@@ -70,20 +73,13 @@ def build_document_execution_plan(
     matched_skills: List[str] = []
     reasoning: Dict[str, str] = {}
     for skill in sk_reg.list_all():
-        if phase in skill.activation_phases or (
-            phase in ("phase_1", "phase_2", "phase_3")
-            and skill.skill_id
-            in {
-                "evidence_classification",
-                "citation_validation",
-                "document_planning",
-                "fact_mutation_check",
-                "artifact_quality_review",
-                "scope_contract_validation",
-            }
-        ):
+        if phase not in skill.activation_phases:
+            continue
+        if not skill.mapped_document_ids or document_id in skill.mapped_document_ids:
             matched_skills.append(skill.skill_id)
-            reasoning[skill.skill_id] = f"Selected skill {skill.skill_id}@{skill.version} for {phase}."
+            reasoning[skill.skill_id] = (
+                f"Selected skill {skill.skill_id}@{skill.version} dynamically for {phase}."
+            )
 
     required_caps = sorted(
         set(extra_required_capabilities or [])
@@ -105,6 +101,16 @@ def build_document_execution_plan(
                 seen_exp.add(exp.expert_id)
                 selected_experts.append(exp.expert_id)
                 reasoning[exp.expert_id] = f"Matched capability '{cap}' (tier {exp.tier})."
+
+    if domains or risk_flags:
+        for spec in select_report_specialists(domains=domains, risk_flags=risk_flags, phase=phase):
+            if spec.expert_id not in seen_exp:
+                seen_exp.add(spec.expert_id)
+                selected_experts.append(spec.expert_id)
+                reasoning[spec.expert_id] = (
+                    f"Dynamically activated Report Specialist ({spec.status_tag}) for "
+                    f"phase={phase}."
+                )
 
     return DocumentExecutionPlan(
         project_id=project_id,

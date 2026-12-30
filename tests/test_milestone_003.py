@@ -168,7 +168,30 @@ def test_t33_document_specific_expert_resolution(tmp_path: Path) -> None:
 
 
 def test_t34_executable_skill_contract_and_authorization() -> None:
+    from ventureos.skills.executor import SkillExecutionResult
+
     executor = SkillExecutor()
+
+    # Unregistered handler must fail closed with BLOCKED
+    unregistered = executor.execute(
+        SkillExecutionRequest(
+            project_id="endcap-xr",
+            skill_id="citation_validation",
+            expert_role="fact_checker",
+        )
+    )
+    assert unregistered.status == "BLOCKED"
+
+    # Explicit test handler returning PASS with output artifact IDs
+    executor.register_handler(
+        "citation_validation",
+        lambda req: SkillExecutionResult(
+            skill_id=req.skill_id,
+            skill_version=req.skill_version,
+            status="PASS",
+            output_artifact_ids=[f"test:{req.skill_id}:checked"],
+        ),
+    )
     ok = executor.execute(
         SkillExecutionRequest(
             project_id="endcap-xr",
@@ -179,12 +202,21 @@ def test_t34_executable_skill_contract_and_authorization() -> None:
     assert ok.status == "PASS"
     assert len(ok.output_artifact_ids) > 0
 
+    # Explicit test handler returning PASS with EMPTY outputs must convert to FAIL
+    executor.register_handler(
+        "citation_validation",
+        lambda req: SkillExecutionResult(
+            skill_id=req.skill_id,
+            skill_version=req.skill_version,
+            status="PASS",
+            output_artifact_ids=[],
+        ),
+    )
     missing_out = executor.execute(
         SkillExecutionRequest(
             project_id="endcap-xr",
             skill_id="citation_validation",
             expert_role="fact_checker",
-            payload={"simulate_missing_output": True},
         )
     )
     assert missing_out.status == "FAIL"

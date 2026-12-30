@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-30T19:22:46.826849+00:00",
+  "artifact_versions": [
+    {
+      "artifact_path": "02_Opportunity_and_Validation.md",
+      "sha256": "4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672",
+      "qa_status": "DRAFT_PENDING_QA",
+      "created_at": "2026-12-30T19:22:40.947108+00:00"
+    },
+    {
+      "artifact_path": "02_Opportunity_and_Validation.md",
+      "sha256": "8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de",
+      "qa_status": "DRAFT_PENDING_QA",
+      "created_at": "2026-12-30T19:22:35.896569+00:00"
+    }
+  ],
+  "distinct_artifact_sha256_count": 2,
+  "qa_verdicts": [
+    {
+      "id": 1,
+      "project_id": "endcap-xr-m004r-evidence",
+      "manifest_version": 1,
+      "deterministic_status": "PASS",
+      "critic_interface_status": "INTERFACE_ONLY_NOT_AI_REVIEW",
+      "artifact_sha256": null,
+      "payload_json": "{\"project_id\":\"endcap-xr-m004r-evidence\",\"manifest_version\":1,\"deterministic_status\":\"PASS\",\"critic_interface_status\":\"INTERFACE_ONLY_NOT_AI_REVIEW\",\"artifact_sha256\":null,\"defects\":[],\"open_questions\":[\"M001 Critic ran as a read-only interface stub; independent AI Critic review is scheduled for M002.\"],\"checked_at\":\"2026-12-30T19:22:23.126996+00:00\"}",
+      "created_at": "2026-12-30T19:22:23.126996+00:00"
+    },
+    {
+      "id": 2,
+      "project_id": "endcap-xr-m004r-evidence",
+      "manifest_version": 1,
+      "deterministic_status": "FAIL",
+      "critic_interface_status": "ADK_CRITIC:REVISE",
+      "artifact_sha256": "8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de",
+      "payload_json": "{\"project_id\":\"endcap-xr-m004r-evidence\",\"manifest_version\":1,\"deterministic_status\":\"FAIL\",\"critic_interface_status\":\"ADK_CRITIC:REVISE\",\"artifact_sha256\":\"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\",\"defects\":[{\"code\":\"OMISSION_DETECTED\",\"severity\":\"HIGH\",\"document_id\":\"DOC-010\",\"message\":\"Add explicit 90-minute battery mitigation plan.\"}],\"open_questions\":[],\"checked_at\":\"2026-12-30T19:22:37.222349+00:00\"}",
+      "created_at": "2026-12-30T19:22:37.222349+00:00"
+    },
+    {
+      "id": 3,
+      "project_id": "endcap-xr-m004r-evidence",
+      "manifest_version": 1,
+      "deterministic_status": "PASS",
+      "critic_interface_status": "ADK_CRITIC:PASS_RECOMMENDED",
+      "artifact_sha256": "4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672",
+      "payload_json": "{\"project_id\":\"endcap-xr-m004r-evidence\",\"manifest_version\":1,\"deterministic_status\":\"PASS\",\"critic_interface_status\":\"ADK_CRITIC:PASS_RECOMMENDED\",\"artifact_sha256\":\"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\",\"defects\":[],\"open_questions\":[],\"checked_at\":\"2026-12-30T19:22:45.082583+00:00\"}",
+      "created_at": "2026-12-30T19:22:45.082583+00:00"
+    }
+  ],
+  "remediation_events": [
+    {
+      "id": 38,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:38.415701+00:00",
+      "actor": "targeted_remediation",
+      "action": "REMEDIATION_ROUTED",
+      "payload_json": "{\"defect_ids\": [\"DEF-EV-1\"], \"next_attempt\": 2, \"previous_artifact_sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\", \"previous_attempt\": 1, \"target_team\": \"report_creation_team\"}",
+      "payload_hash": "44ca1163421b8cc3db6e02c215a11e63c09048e78de997d577b8cb5ba3c1b33c"
+    },
+    {
+      "id": 47,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:45.501284+00:00",
+      "actor": "workflow_engine",
+      "action": "PHASE_GATE_DECIDED",
+      "payload_json": "{\"artifact_path\": \"02_Opportunity_and_Validation.md\", \"artifact_sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\", \"blockers\": [], \"critic_attempts\": 2, \"critic_verdict_status\": \"PASS_RECOMMENDED\", \"defect_count\": 0, \"deterministic_checks\": {\"artifact_exists\": true, \"critic_read_only\": true, \"critic_sha256_match\": true, \"critic_verdict_present\": true, \"critic_verdict_status\": true, \"critic_zero_defects\": true, \"evidence_gate\": true, \"fact_integrity\": true, \"phase_valid\": true}, \"phase\": \"phase_1\", \"status\": \"PASS\"}",
+      "payload_hash": "cdaae0f7d3e6b0f1ede07059fb1bfa45df54544b31de1f1ac867e7512fc003c6"
+    }
+  ]
+}

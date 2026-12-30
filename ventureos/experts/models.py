@@ -20,6 +20,10 @@ class ExpertDefinition(BaseModel):
     input_contract: str = "AgentTask"
     output_contract: str = "AgentResult"
     implementation_mode: str = "LOCAL_DETERMINISTIC"
+    is_optional: bool = False
+    activation_domains: List[str] = Field(default_factory=list)
+    activation_risk_flags: List[str] = Field(default_factory=list)
+    status_tag: str = "CORE"  # CORE | OPTIONAL_VOS_010
 
 
 class ExpertSelectionRecord(BaseModel):

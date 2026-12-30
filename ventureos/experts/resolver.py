@@ -39,7 +39,7 @@ def resolve_experts_and_skills(
     active_doc_ids: Set[str] = {
         m.document_id
         for m in manifest
-        if m.applicability == SelectionValue.REQUIRED and (not m.phase or m.phase == phase)
+        if m.applicability == SelectionValue.REQUIRED and m.phase == phase
     }
     # Always include canonical mandatory doc IDs for the requested phase
     for art in contract.artifacts:

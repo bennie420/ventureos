@@ -1,15 +1,25 @@
-"""Local-only Google ADK placeholder for VentureOS Milestone 001.
+"""VentureOS native Google ADK 2.17.1 entrypoint.
 
-NOTE: No external model calls are executed in Milestone 001. Full ADK
-Executive/Researcher/Writer/Editor/Critic adapters will be wired in M002+.
+Replaces the retired M001 static topology dictionary with direct exports of the
+native ADK 2.17.1 `Workflow` and resumable `App` builders backed by BlackboardDB
+and the deterministic WorkflowEngine phase gate.
 """
 
 from __future__ import annotations
 
-AGENT_TOPOLOGY = {
-    "tier_1": "executive",
-    "tier_2": "researcher",
-    "tier_3a": "writer",
-    "tier_3b": "editor",
-    "tier_4": "critic_read_only",
-}
+from ventureos.adk_workflow import (
+    DEFAULT_APP_NAME,
+    build_ventureos_app,
+    build_ventureos_workflow,
+)
+from ventureos.runtime_config import LocalOllamaConfig, RuntimeMode, UsageLogger, build_model
+
+__all__ = [
+    "DEFAULT_APP_NAME",
+    "LocalOllamaConfig",
+    "RuntimeMode",
+    "UsageLogger",
+    "build_model",
+    "build_ventureos_app",
+    "build_ventureos_workflow",
+]

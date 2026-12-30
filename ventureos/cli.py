@@ -1,4 +1,4 @@
-"""Minimal local CLI for VentureOS Milestone 001."""
+"""Local CLI for VentureOS (M001–M004-R)."""
 
 from __future__ import annotations
 
@@ -11,11 +11,18 @@ from ventureos.ingestion.service import classify_venture, ingest_files
 from ventureos.qa.scope_gate import render_scope_report_markdown, validate_scope
 from ventureos.registry.evaluator import instantiate_manifest
 from ventureos.registry.loader import load_contracts
+from ventureos.runtime_config import RuntimeMode
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="ventureos", description="VentureOS M001 local CLI")
+    parser = argparse.ArgumentParser(prog="ventureos", description="VentureOS local CLI")
     parser.add_argument("--db", default="ventureos_local.db", help="Path to SQLite Blackboard DB")
+    parser.add_argument(
+        "--runtime-mode",
+        choices=[m.value for m in RuntimeMode],
+        default=RuntimeMode.LOCAL_DETERMINISTIC.value,
+        help="Runtime execution mode (ADK_CLOUD_GEMINI is disabled without founder authorization).",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_init = sub.add_parser("init-project")
@@ -42,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
     p_status.add_argument("project_id")
 
     args = parser.parse_args(argv)
+    runtime_mode = RuntimeMode(args.runtime_mode)
+    if runtime_mode == RuntimeMode.ADK_CLOUD_GEMINI:
+        raise PermissionError("ADK_CLOUD_GEMINI is disabled: founder authorization required")
     registry, contract = load_contracts()
 
     with BlackboardDB(args.db) as db:

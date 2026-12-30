@@ -1,0 +1,876 @@
+{
+  "generated_at": "2026-12-30T19:22:46.781050+00:00",
+  "project_id": "endcap-xr-m004r-evidence",
+  "source_sha256": "20d2befe84130992c1e01e7d06254cde3d653e816eb26437984807e8dc9fa0a3",
+  "final_project": {
+    "id": "endcap-xr-m004r-evidence",
+    "name": "Endcap XR",
+    "manifest_version": 1,
+    "phase": "phase_1",
+    "status": "INITIALIZED",
+    "registry_version": "1.1.0",
+    "contract_source": "venture-launch-packet-creation v2",
+    "created_at": "2026-12-30T19:22:20.574476+00:00",
+    "updated_at": "2026-12-30T19:22:20.758159+00:00"
+  },
+  "claims": [
+    {
+      "project_id": "endcap-xr-m004r-evidence",
+      "claim_id": "CLM-001",
+      "phase": "phase_1",
+      "text": "Q2 pilot across 10 stores.",
+      "classification": "FOUNDER_INPUT",
+      "source_ref": "SRC-175C69A3",
+      "citation_id": "CIT-001",
+      "passage_sha256": "4896069e8eb24d2617e139cfb6794af88087cff545582b5ba4ae84bc257e6234",
+      "is_quantitative": false,
+      "conflicts_with": [],
+      "created_at": "2026-12-30T19:22:31.931992+00:00"
+    },
+    {
+      "project_id": "endcap-xr-m004r-evidence",
+      "claim_id": "CLM-002",
+      "phase": "phase_1",
+      "text": "Retail conversion lift and TAM remain UNKNOWN.",
+      "classification": "UNKNOWN",
+      "source_ref": null,
+      "citation_id": null,
+      "passage_sha256": null,
+      "is_quantitative": false,
+      "conflicts_with": [],
+      "created_at": "2026-12-30T19:22:32.123101+00:00"
+    },
+    {
+      "project_id": "endcap-xr-m004r-evidence",
+      "claim_id": "CLM-003",
+      "phase": "phase_1",
+      "text": "Headset battery life under 90 minutes limits shifts.",
+      "classification": "FOUNDER_INPUT",
+      "source_ref": "SRC-175C69A3",
+      "citation_id": "CIT-002",
+      "passage_sha256": "b9e1915e60c5b6aa0ad88ad297d4517fbb2037c45fc2de85b61af0069e3abc40",
+      "is_quantitative": false,
+      "conflicts_with": [],
+      "created_at": "2026-12-30T19:22:32.087055+00:00"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "CIT-001",
+      "claim_id": "CLM-001",
+      "source_type": "CURATED_SOURCE",
+      "url_or_ref": "SRC-175C69A3",
+      "retrieved_at": "2026-12-30T19:22:31.691565+00:00",
+      "verification_status": "FOUNDER_INPUT",
+      "exact_note": "It targets a Q2 pilot across 10 stores."
+    },
+    {
+      "citation_id": "CIT-002",
+      "claim_id": "CLM-003",
+      "source_type": "CURATED_SOURCE",
+      "url_or_ref": "SRC-175C69A3",
+      "retrieved_at": "2026-12-30T19:22:31.691565+00:00",
+      "verification_status": "FOUNDER_INPUT",
+      "exact_note": "Known risk: headset battery life under 90 minutes."
+    }
+  ],
+  "tasks_count": 15,
+  "tasks": [
+    {
+      "idempotency_key": "770d21940538ca2ebc2921a09837f862b5273038048a078c5c45759abdb00667",
+      "task_id": "EXEC-phase_1-001",
+      "phase": "phase_1",
+      "role_key": "executive",
+      "expert_id": "executive_director",
+      "skill_id": "research_question_planning",
+      "created_at": "2026-12-30T19:22:25.431988+00:00"
+    },
+    {
+      "idempotency_key": "14065825fe15146aff3ceb51650d9e04e4c95ac6d64fab3998209393a34f1695",
+      "task_id": "RES-PLAN-phase_1-001",
+      "phase": "phase_1",
+      "role_key": "research_planner",
+      "expert_id": "researcher",
+      "skill_id": "research_question_planning",
+      "created_at": "2026-12-30T19:22:26.599402+00:00"
+    },
+    {
+      "idempotency_key": "46f9d21de89202ec2d383e21d0de08435344d0c6a8a59af969b08b704f6ad353",
+      "task_id": "REP-PLAN-phase_1-001",
+      "phase": "phase_1",
+      "role_key": "report_planner",
+      "expert_id": "document_planner",
+      "skill_id": "document_planning",
+      "created_at": "2026-12-30T19:22:26.874210+00:00"
+    },
+    {
+      "idempotency_key": "5034d7aa1216b39ebe8d6351267961a873419f1f80f89b5e30f06f26ca7896d7",
+      "task_id": "RES-market_researcher-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "market_researcher",
+      "expert_id": "market_researcher",
+      "skill_id": "evidence_classification",
+      "created_at": "2026-12-30T19:22:28.058236+00:00"
+    },
+    {
+      "idempotency_key": "5c1c66155bb7fb085b4d434f1ec3b867ad0e5b46212997286a260f5308fb267e",
+      "task_id": "RES-competitive_analyst-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "competitive_analyst",
+      "expert_id": "competitive_analyst",
+      "skill_id": "evidence_classification",
+      "created_at": "2026-12-30T19:22:28.799446+00:00"
+    },
+    {
+      "idempotency_key": "d9a019de1d7aaa49f3395706b6577bc75a81e90a60de6f14f7e5c7cb3bbf19ae",
+      "task_id": "RES-technical_researcher-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "technical_researcher",
+      "expert_id": "technical_researcher",
+      "skill_id": "evidence_classification",
+      "created_at": "2026-12-30T19:22:29.379072+00:00"
+    },
+    {
+      "idempotency_key": "18a42d36d0c785b3a937ed0388b06fd9c2be01a5b69ef07f95611e4f49c58f29",
+      "task_id": "RES-opposing_view-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "opposing_view",
+      "expert_id": "opposing_view",
+      "skill_id": "opposing_view_analysis",
+      "created_at": "2026-12-30T19:22:30.115999+00:00"
+    },
+    {
+      "idempotency_key": "8b9dbbc847c71676ae60b51a8d1ab6deaacc84b046f05431821f68bbbe2d3c48",
+      "task_id": "RES-fact_checker-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "fact_checker",
+      "expert_id": "fact_checker",
+      "skill_id": "citation_validation",
+      "created_at": "2026-12-30T19:22:31.526510+00:00"
+    },
+    {
+      "idempotency_key": "1da83aba4cfdccd838bdab89ddd5d6c7d91a704771aaa0661a9de142eee0f36a",
+      "task_id": "WRITER-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "writer",
+      "expert_id": "writer",
+      "skill_id": "structured_markdown_authoring",
+      "created_at": "2026-12-30T19:22:34.873554+00:00"
+    },
+    {
+      "idempotency_key": "72986dfbadaac8c2bb03b13f6cafccf21e13ca6deea48de4c102526b907c3886",
+      "task_id": "EDITOR-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "editor",
+      "expert_id": "editor",
+      "skill_id": "fact_mutation_check",
+      "created_at": "2026-12-30T19:22:35.641304+00:00"
+    },
+    {
+      "idempotency_key": "25d396064535b3e9fb9b0ff32a0191ddfab45d8a1643f407a425bf1c62c7c882",
+      "task_id": "CRITIC-phase_1-a1",
+      "phase": "phase_1",
+      "role_key": "critic",
+      "expert_id": "critic",
+      "skill_id": "artifact_quality_review",
+      "created_at": "2026-12-30T19:22:37.171467+00:00"
+    },
+    {
+      "idempotency_key": "e2b675ece5c960bc6778f724496d0b7e23f43057c54ed5cbe997d1cb5e765ba8",
+      "task_id": "REP-REMED-phase_1-a2",
+      "phase": "phase_1",
+      "role_key": "report_planner",
+      "expert_id": "writer",
+      "skill_id": "structured_markdown_authoring",
+      "created_at": "2026-12-30T19:22:38.356192+00:00"
+    },
+    {
+      "idempotency_key": "4deafc4d9f2507c867f4745ec25ce43ad2bbbb50a2e3ead5a0b178c32b4386dd",
+      "task_id": "WRITER-phase_1-a2",
+      "phase": "phase_1",
+      "role_key": "writer",
+      "expert_id": "writer",
+      "skill_id": "structured_markdown_authoring",
+      "created_at": "2026-12-30T19:22:39.606244+00:00"
+    },
+    {
+      "idempotency_key": "ea473974e362d11178e46db7aac1f789bb5f502fe07eb4570e95dbbde294a062",
+      "task_id": "EDITOR-phase_1-a2",
+      "phase": "phase_1",
+      "role_key": "editor",
+      "expert_id": "editor",
+      "skill_id": "fact_mutation_check",
+      "created_at": "2026-12-30T19:22:40.322058+00:00"
+    },
+    {
+      "idempotency_key": "fce5eb817a597c928fb4e9b41f99e1fc75d338a27d18cf74d04a923d3dbd8ea2",
+      "task_id": "CRITIC-phase_1-a2",
+      "phase": "phase_1",
+      "role_key": "critic",
+      "expert_id": "critic",
+      "skill_id": "artifact_quality_review",
+      "created_at": "2026-12-30T19:22:44.991018+00:00"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:20.574476+00:00",
+      "actor": "system",
+      "action": "PROJECT_CREATED",
+      "payload_json": "{\"name\": \"Endcap XR\", \"registry_version\": \"1.1.0\"}",
+      "payload_hash": "39cb3a393daf6012ec598c60736c79a13399f275457bb00902e7a78b91a849c1"
+    },
+    {
+      "id": 2,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:20.641081+00:00",
+      "actor": "ingestion_service",
+      "action": "SOURCE_INGESTED",
+      "payload_json": "{\"exclusion_reason\": null, \"extraction_status\": \"INGESTED\", \"filename\": \"endcap_xr_brief.md\", \"sha256\": \"20d2befe84130992c1e01e7d06254cde3d653e816eb26437984807e8dc9fa0a3\", \"source_id\": \"SRC-175C69A3\"}",
+      "payload_hash": "1714f23088c882c8b688e516c96b55954e5570b3c39cba8091f8ac4a4050b4b9"
+    },
+    {
+      "id": 3,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:20.707591+00:00",
+      "actor": "classifier",
+      "action": "VENTURE_CLASSIFIED",
+      "payload_json": "{\"classified_at\": \"2026-12-30T19:22:18.611089+00:00\", \"confidence\": 0.95, \"flags\": [\"ai\", \"ar\", \"partners\", \"pilot_planned\", \"software\", \"xr\"], \"founder_override\": false, \"geography\": \"US\", \"override_actor\": null, \"project_id\": \"endcap-xr-m004r-evidence\", \"rationale\": \"Local deterministic classification matched 6 flag(s).\", \"risk_flags\": [], \"stage\": \"pre_seed_discovery\", \"venture_types\": [\"xr\", \"software\"]}",
+      "payload_hash": "bc7ad9cb20406d5171f3676e97386a004021ec6e07557836a19b86c35bd786c7"
+    },
+    {
+      "id": 4,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:20.759159+00:00",
+      "actor": "registry_engine",
+      "action": "MANIFEST_SAVED",
+      "payload_json": "{\"item_count\": 81, \"manifest_version\": 1, \"reason\": \"INITIAL_INSTANTIATION\"}",
+      "payload_hash": "be622fac4fc47399cb11bb3004a9cde3faf8175b86be4c41e3ff929f0e794ff9"
+    },
+    {
+      "id": 5,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:23.128000+00:00",
+      "actor": "scope_gate",
+      "action": "SCOPE_QA_RECORDED",
+      "payload_json": "{\"artifact_sha256\": null, \"defect_count\": 0, \"deterministic_status\": \"PASS\", \"manifest_version\": 1}",
+      "payload_hash": "45ec00138541849ab67dbcdca3d5bc71d44a8b1ac098365d1f066bc4cfb15583"
+    },
+    {
+      "id": 6,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:23.192057+00:00",
+      "actor": "startup_scope_gate",
+      "action": "EXPERTS_AND_SKILLS_RESOLVED",
+      "payload_json": "{\"missing_mandatory_capabilities\": [], \"phase\": \"phase_1\", \"selected_experts\": [{\"expert_id\": \"executive_director\", \"matched_capabilities\": [\"orchestration\"], \"reason\": \"Selected deterministically for capability 'orchestration' (tier 1).\", \"role_key\": \"executive\", \"tier\": 1, \"version\": \"1.0.0\"}, {\"expert_id\": \"fact_checker\", \"matched_capabilities\": [\"citation_validation\"], \"reason\": \"Selected deterministically for capability 'citation_validation' (tier 2).\", \"role_key\": \"fact_checker\", \"tier\": 2, \"version\": \"1.0.0\"}, {\"expert_id\": \"opposing_view\", \"matched_capabilities\": [\"opposing_view_analysis\"], \"reason\": \"Selected deterministically for capability 'opposing_view_analysis' (tier 2).\", \"role_key\": \"opposing_view\", \"tier\": 2, \"version\": \"1.0.0\"}, {\"expert_id\": \"researcher\", \"matched_capabilities\": [\"evidence_classification\", \"research_question_planning\"], \"reason\": \"Selected deterministically for capability 'evidence_classification' (tier 2).\", \"role_key\": \"researcher\", \"tier\": 2, \"version\": \"1.0.0\"}, {\"expert_id\": \"document_planner\", \"matched_capabilities\": [\"document_planning\"], \"reason\": \"Selected deterministically for capability 'document_planning' (tier 3).\", \"role_key\": \"document_planner\", \"tier\": 3, \"version\": \"1.0.0\"}, {\"expert_id\": \"editor\", \"matched_capabilities\": [\"fact_mutation_check\"], \"reason\": \"Selected deterministically for capability 'fact_mutation_check' (tier 3).\", \"role_key\": \"editor\", \"tier\": 3, \"version\": \"1.0.0\"}, {\"expert_id\": \"writer\", \"matched_capabilities\": [\"structured_markdown_authoring\"], \"reason\": \"Selected deterministically for capability 'structured_markdown_authoring' (tier 3).\", \"role_key\": \"writer\", \"tier\": 3, \"version\": \"1.0.0\"}, {\"expert_id\": \"independent_critic\", \"matched_capabilities\": [\"artifact_quality_review\", \"scope_contract_validation\"], \"reason\": \"Selected deterministically for capability 'artifact_quality_review' (tier 4).\", \"role_key\": \"critic\", \"tier\": 4, \"version\": \"1.0.0\"}], \"selected_skills\": [\"skill_id='artifact_quality_review' version='1.0.0' owner_role='critic' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='citation_validation' version='1.0.0' owner_role='fact_checker' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='document_planning' version='1.0.0' owner_role='document_planner' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='evidence_classification' version='1.0.0' owner_role='researcher' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='fact_mutation_check' version='1.0.0' owner_role='editor' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='opposing_view_analysis' version='1.0.0' owner_role='opposing_view' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='research_question_planning' version='1.0.0' owner_role='executive' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='scope_contract_validation' version='1.0.0' owner_role='critic' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\", \"skill_id='structured_markdown_authoring' version='1.0.0' owner_role='writer' matched_documents=['DOC-003', 'DOC-005', 'DOC-007', 'DOC-008', 'DOC-011', 'DOC-012', 'DOC-073', 'DOC-079'] reason='Activated for phase_1; matched active documents: DOC-003, DOC-005, DOC-007, DOC-008, DOC-011, DOC-012, DOC-073, DOC-079.'\"]}",
+      "payload_hash": "95e0fe2597856a008538ba7748193c55926eeb3c3919ede79366194518948b7b"
+    },
+    {
+      "id": 7,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:25.386193+00:00",
+      "actor": "executive",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"43d59113119177d5aad68b316a2c586d0829e70a1ad1c1a22a318a3b2514baaa\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:executive_director:a1\", \"model_id\": \"scripted:executive_director\", \"role_key\": \"executive\", \"team_name\": \"executive\", \"total_tokens\": 0}",
+      "payload_hash": "506c41518cd6a31b5ce9236a7cf986f8578d00dbd1731dcf0c4113a67b96b740"
+    },
+    {
+      "id": 8,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:25.432987+00:00",
+      "actor": "executive",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"executive_director\", \"idempotency_key\": \"770d21940538ca2ebc2921a09837f862b5273038048a078c5c45759abdb00667\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"research_question_planning\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"EXEC-phase_1-001\"}",
+      "payload_hash": "98b95e6fb7eaeaf8a0e391a59fba8cd412a6e6bfd41b63dc9a7e10b6969c3942"
+    },
+    {
+      "id": 9,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:26.561405+00:00",
+      "actor": "research_planner",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"3c2a59acd182596de0d9249326405c7ecdcc8e0bc75c23db57715d001b61f484\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:research_planner:a1\", \"model_id\": \"scripted:research_planner\", \"role_key\": \"research_planner\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "6d41bb08b64a8df7351f3374edbe020f32fe7f18efd526a3b9ebcbbe52872b16"
+    },
+    {
+      "id": 10,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:26.599402+00:00",
+      "actor": "research_planner",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"researcher\", \"idempotency_key\": \"14065825fe15146aff3ceb51650d9e04e4c95ac6d64fab3998209393a34f1695\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"research_question_planning\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-PLAN-phase_1-001\"}",
+      "payload_hash": "cfbc4ef273a4857e518fbbcc192f7a9b9f4245f2bff8300f954d3bddd5044daa"
+    },
+    {
+      "id": 11,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:26.819699+00:00",
+      "actor": "report_planner",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"a43a9b4b457bde1cedf0d51abaa42aa6fb1f1deec0b0c017537a81a32b5d3e04\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:report_planner:a1\", \"model_id\": \"scripted:report_planner\", \"role_key\": \"report_planner\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "9edcace3212d67b9104bf6d4dc1487fc277edbd32a1f93a40b86b26646d94b12"
+    },
+    {
+      "id": 12,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:26.874210+00:00",
+      "actor": "report_planner",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"document_planner\", \"idempotency_key\": \"46f9d21de89202ec2d383e21d0de08435344d0c6a8a59af969b08b704f6ad353\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"document_planning\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"REP-PLAN-phase_1-001\"}",
+      "payload_hash": "6848069b4b99d678a54897c29842f2d31f365ae64abf66cfdd7c7c9c927eea7f"
+    },
+    {
+      "id": 13,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:27.993729+00:00",
+      "actor": "market_researcher",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"92acd60c3f992e8f0acc05910759135aaf0272cefc60cbec22ec3cf4ce855017\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:market_researcher:a1\", \"model_id\": \"scripted:market_researcher\", \"role_key\": \"market_researcher\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "61ad6b491442d6e7f42be6b78c8c8c603651ee74b340033cc3e3a662122a37e1"
+    },
+    {
+      "id": 14,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:28.058236+00:00",
+      "actor": "market_researcher",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"market_researcher\", \"idempotency_key\": \"5034d7aa1216b39ebe8d6351267961a873419f1f80f89b5e30f06f26ca7896d7\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"evidence_classification\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-market_researcher-phase_1-a1\"}",
+      "payload_hash": "7e2cc24979aea1f3d461e384510fd2c385c3cc37bcb3e94f10cc7d1857b54b8e"
+    },
+    {
+      "id": 15,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:28.735933+00:00",
+      "actor": "competitive_analyst",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"e9b7355d534a3adbd5539d50ec7b2245337af165482c5379521027a6e19ae71d\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:competitive_analyst:a1\", \"model_id\": \"scripted:competitive_analyst\", \"role_key\": \"competitive_analyst\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "2358d428e4fbdc5f7e169b011d7f128dc25641b304b9cab9c7a88507603e85dc"
+    },
+    {
+      "id": 16,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:28.799446+00:00",
+      "actor": "competitive_analyst",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"competitive_analyst\", \"idempotency_key\": \"5c1c66155bb7fb085b4d434f1ec3b867ad0e5b46212997286a260f5308fb267e\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"evidence_classification\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-competitive_analyst-phase_1-a1\"}",
+      "payload_hash": "90b019882a672f09e85f38aa1ea5eb6f8645ddfdf4287bb318e03ddb0f29e7ac"
+    },
+    {
+      "id": 17,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:29.327882+00:00",
+      "actor": "technical_researcher",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"753afa4337da8dbc41def64cb558edac7f14a43ff835754b611c92d43466e553\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:technical_researcher:a1\", \"model_id\": \"scripted:technical_researcher\", \"role_key\": \"technical_researcher\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "745159a8f7f29fd11029d198a71116d857f6af839f354ae02e38d861f8d5c145"
+    },
+    {
+      "id": 18,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:29.379072+00:00",
+      "actor": "technical_researcher",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"technical_researcher\", \"idempotency_key\": \"d9a019de1d7aaa49f3395706b6577bc75a81e90a60de6f14f7e5c7cb3bbf19ae\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"evidence_classification\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-technical_researcher-phase_1-a1\"}",
+      "payload_hash": "68d4b309b6163b132f0111b845c8d42b864d76cf15470749fa3da8d2816feccb"
+    },
+    {
+      "id": 19,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:30.077999+00:00",
+      "actor": "opposing_view",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"ee077d4ad2e184d0905ec314e84a2b1368fea50bc399a4bc461224beb43aac9f\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:opposing_view:a1\", \"model_id\": \"scripted:opposing_view\", \"role_key\": \"opposing_view\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "0efad122eced9e3d2bc214d3eb74af4ae85e7faed4c38a080a770c44d14fd2d9"
+    },
+    {
+      "id": 20,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:30.115999+00:00",
+      "actor": "opposing_view",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"opposing_view\", \"idempotency_key\": \"18a42d36d0c785b3a937ed0388b06fd9c2be01a5b69ef07f95611e4f49c58f29\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"opposing_view_analysis\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-opposing_view-phase_1-a1\"}",
+      "payload_hash": "d3394a9d999f06f453fe10df046e7fbe57ad03e70e3ab66d3859968ee5cccff9"
+    },
+    {
+      "id": 21,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:31.450933+00:00",
+      "actor": "fact_checker",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"f0b94b8eb85433dc07f5a929cb8f5db73bbb2d409fa8713ea865a018d2a27032\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:fact_checker:a1\", \"model_id\": \"scripted:fact_checker\", \"role_key\": \"fact_checker\", \"team_name\": \"research_team\", \"total_tokens\": 0}",
+      "payload_hash": "416d6056f73c8436e8dab2438e65864c0d072f6b1bd18bf13e848ea746fde732"
+    },
+    {
+      "id": 22,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:31.526510+00:00",
+      "actor": "fact_checker",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"fact_checker\", \"idempotency_key\": \"8b9dbbc847c71676ae60b51a8d1ab6deaacc84b046f05431821f68bbbe2d3c48\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"citation_validation\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"RES-fact_checker-phase_1-a1\"}",
+      "payload_hash": "5ecd23aa47fc7e969fcfbca7b3f81d014337df27938bfbda46d00922a04520ec"
+    },
+    {
+      "id": 23,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:31.692566+00:00",
+      "actor": "researcher",
+      "action": "CITATION_APPENDED",
+      "payload_json": "{\"citation_id\": \"CIT-001\", \"claim_id\": \"CLM-001\"}",
+      "payload_hash": "cd1662c0458c2a71894784d9403eccd0551680ba064dfed5acecd6c4686de6ea"
+    },
+    {
+      "id": 24,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:31.761186+00:00",
+      "actor": "researcher",
+      "action": "CITATION_APPENDED",
+      "payload_json": "{\"citation_id\": \"CIT-002\", \"claim_id\": \"CLM-003\"}",
+      "payload_hash": "9f513a9f3ce13160ef93554787fd69d31e04d82462bca586f96056cb1c6631e1"
+    },
+    {
+      "id": 25,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:32.153613+00:00",
+      "actor": "research_planner",
+      "action": "EVIDENCE_PACKAGE_PERSISTED",
+      "payload_json": "{\"assumptions_saved\": 0, \"citations_saved\": 0, \"claims_saved\": 6, \"parent_task_id\": \"RES-PLAN-phase_1-001\", \"phase\": \"phase_1\", \"readiness\": \"STRUCTURALLY_VALID\", \"self_certified_verified\": false}",
+      "payload_hash": "50fcb312553d84e2a7b2ddadfd9686d33163ea873dee1f8779addfe0bdb2ba30"
+    },
+    {
+      "id": 26,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:32.987136+00:00",
+      "actor": "evidence_commit_verify",
+      "action": "WAVE1_JOIN_VERIFIED",
+      "payload_json": "{\"attempt\": 1, \"citations_count\": 2, \"claims_count\": 3}",
+      "payload_hash": "a889ec4a82d9556b4d5403f01b658f816bbdcf00916d18bc98346ad6c2dbe853"
+    },
+    {
+      "id": 27,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:33.408286+00:00",
+      "actor": "compliance_router",
+      "action": "COMPLIANCE_ROUTING_EVALUATED",
+      "payload_json": "{\"activated\": false, \"attempt\": 1, \"risk_flags\": []}",
+      "payload_hash": "7e06fa8601d62b1d532b40f88b82559edcd3cb1c97d4df3edf711db72f5a8bfe"
+    },
+    {
+      "id": 28,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:34.829675+00:00",
+      "actor": "writer",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"80e71142908dc4612986c0542565af37dd8d9e12320f60e6ed05a9847258506b\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:writer:a1\", \"model_id\": \"scripted:writer\", \"role_key\": \"writer\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "8f3b4276832b5cf71685dbc1d569b869d6a38f633c1ea2d4910ceebf87053993"
+    },
+    {
+      "id": 29,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:34.873554+00:00",
+      "actor": "writer",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"writer\", \"idempotency_key\": \"1da83aba4cfdccd838bdab89ddd5d6c7d91a704771aaa0661a9de142eee0f36a\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"structured_markdown_authoring\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"WRITER-phase_1-a1\"}",
+      "payload_hash": "6417afd9cc867972508f75b0f1c83b5b4b3d1ec8b21c60839cff801962c8cc76"
+    },
+    {
+      "id": 30,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:35.599726+00:00",
+      "actor": "editor",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"cc1a78c6a849de0b09d9a19b2f331c0d62ef76b2df3283e236a107ea46130ae9\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:editor:a1\", \"model_id\": \"scripted:editor\", \"role_key\": \"editor\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "9e0960e61a03ca0a1b72a52ae7a174566e290ce91bd4a25a84e5efc90c6cbcb5"
+    },
+    {
+      "id": 31,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:35.641304+00:00",
+      "actor": "editor",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"editor\", \"idempotency_key\": \"72986dfbadaac8c2bb03b13f6cafccf21e13ca6deea48de4c102526b907c3886\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"fact_mutation_check\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"EDITOR-phase_1-a1\"}",
+      "payload_hash": "e52b09bb215e5fdee9bec48ca070dea564a58a7cc4d88acc74c1b20f637e85f0"
+    },
+    {
+      "id": 32,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:35.896569+00:00",
+      "actor": "workflow_engine",
+      "action": "ARTIFACT_STORED",
+      "payload_json": "{\"artifact_path\": \"02_Opportunity_and_Validation.md\", \"phase\": \"phase_1\", \"qa_status\": \"DRAFT_PENDING_QA\", \"sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\"}",
+      "payload_hash": "29b04de705caf99dc3280fb26e7a149bd8db0e470086a5488c5f7055565a7486"
+    },
+    {
+      "id": 33,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:37.124942+00:00",
+      "actor": "critic",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"148903291ad3bf62dabe887d879e40c04b6576ae3501f482ff5133b6f8a9a7e1\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:judge_critic:a1\", \"model_id\": \"scripted:judge_critic\", \"role_key\": \"critic\", \"team_name\": \"judge_team\", \"total_tokens\": 0}",
+      "payload_hash": "fa9e892b0986c4b3e43872ca372865adf301a520ca7c373a538589bd6ebe9dd7"
+    },
+    {
+      "id": 34,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:37.171467+00:00",
+      "actor": "critic",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"critic\", \"idempotency_key\": \"25d396064535b3e9fb9b0ff32a0191ddfab45d8a1643f407a425bf1c62c7c882\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"artifact_quality_review\", \"skill_version\": \"1.0.0\", \"status\": \"REVISE\", \"task_id\": \"CRITIC-phase_1-a1\"}",
+      "payload_hash": "54f4cbe3417ee9700e36a670cdc3e070b1857fddb63c4125af7b23ee0b0e00c3"
+    },
+    {
+      "id": 35,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:37.222349+00:00",
+      "actor": "scope_gate",
+      "action": "SCOPE_QA_RECORDED",
+      "payload_json": "{\"artifact_sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\", \"defect_count\": 1, \"deterministic_status\": \"FAIL\", \"manifest_version\": 1}",
+      "payload_hash": "a394a5ef29bdc078af0a6d7d0fd302bf94fadea8d3def494a748750d99a1eed5"
+    },
+    {
+      "id": 36,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:38.317541+00:00",
+      "actor": "report_planner",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"5bf7ec98cfc10eda5eed64071f5497cdc3e8d2a8d57ba16285cf8257f0c32500\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:report_remediation:a2\", \"model_id\": \"scripted:report_remediation\", \"role_key\": \"report_planner\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "a6c35c457f233d946a0317fb407faa0a9012c4c82cc8e8ea2fdc3e180196ae55"
+    },
+    {
+      "id": 37,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:38.356192+00:00",
+      "actor": "report_planner",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"writer\", \"idempotency_key\": \"e2b675ece5c960bc6778f724496d0b7e23f43057c54ed5cbe997d1cb5e765ba8\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"structured_markdown_authoring\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"REP-REMED-phase_1-a2\"}",
+      "payload_hash": "fc0655b6e4f100519d95b41f046d818b26272b6c08ffa720f27b1b678340d7e5"
+    },
+    {
+      "id": 38,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:38.415701+00:00",
+      "actor": "targeted_remediation",
+      "action": "REMEDIATION_ROUTED",
+      "payload_json": "{\"defect_ids\": [\"DEF-EV-1\"], \"next_attempt\": 2, \"previous_artifact_sha256\": \"8460d80430cbe245a17e515fe370ae0772efa9c3afb5384ef65dde77e69c67de\", \"previous_attempt\": 1, \"target_team\": \"report_creation_team\"}",
+      "payload_hash": "44ca1163421b8cc3db6e02c215a11e63c09048e78de997d577b8cb5ba3c1b33c"
+    },
+    {
+      "id": 39,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:39.554735+00:00",
+      "actor": "writer",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"de8c9fd4c2d1ac4fe5e4e1087b2dfef156a1b2bd6fff14b73fac114b571145e3\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:writer:a2\", \"model_id\": \"scripted:writer\", \"role_key\": \"writer\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "e3ec45ec27e126ad8ff72f3beb40518847d2a151dd1c7791c222089590d1fa63"
+    },
+    {
+      "id": 40,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:39.606244+00:00",
+      "actor": "writer",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"writer\", \"idempotency_key\": \"4deafc4d9f2507c867f4745ec25ce43ad2bbbb50a2e3ead5a0b178c32b4386dd\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"structured_markdown_authoring\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"WRITER-phase_1-a2\"}",
+      "payload_hash": "6e2b07b9f2f9fb9290c194e9abe818dc23350681eb6b7de0b642d60a99f17b52"
+    },
+    {
+      "id": 41,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:40.259241+00:00",
+      "actor": "editor",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"23a8a90a41d8433b9566c77b98ec910fa0689bcba98870d3e07b382c4a9186dc\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:editor:a2\", \"model_id\": \"scripted:editor\", \"role_key\": \"editor\", \"team_name\": \"report_creation_team\", \"total_tokens\": 0}",
+      "payload_hash": "ab49f1a25e3fea1fa9301d6f19a6c0cc04b1d1cd402af79004106bdec332f095"
+    },
+    {
+      "id": 42,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:40.322058+00:00",
+      "actor": "editor",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"editor\", \"idempotency_key\": \"ea473974e362d11178e46db7aac1f789bb5f502fe07eb4570e95dbbde294a062\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"fact_mutation_check\", \"skill_version\": \"1.0.0\", \"status\": \"COMPLETED\", \"task_id\": \"EDITOR-phase_1-a2\"}",
+      "payload_hash": "9750a9817e03855b96b91884fdb76c6ce5f0d5a769f13e303a8763fe908d1a6f"
+    },
+    {
+      "id": 43,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:40.947108+00:00",
+      "actor": "workflow_engine",
+      "action": "ARTIFACT_STORED",
+      "payload_json": "{\"artifact_path\": \"02_Opportunity_and_Validation.md\", \"phase\": \"phase_1\", \"qa_status\": \"DRAFT_PENDING_QA\", \"sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\"}",
+      "payload_hash": "f427ee912afa4965f74752cc88369c1c1dfc8da87eb0dd573e7cd8a74872c95b"
+    },
+    {
+      "id": 44,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:44.927945+00:00",
+      "actor": "critic",
+      "action": "BUDGET_USAGE_RECORDED",
+      "payload_json": "{\"estimated_cost_usd\": 0.0, \"idempotency_key\": \"a601440ee8f11ab62edd5e950fdad7e56051afa7f43c57f13531d07f6ff057d5\", \"invocation_id\": \"e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:judge_critic:a2\", \"model_id\": \"scripted:judge_critic\", \"role_key\": \"critic\", \"team_name\": \"judge_team\", \"total_tokens\": 0}",
+      "payload_hash": "9f1062d01ce92f5de8531dff61fbcbe68a275d4675aa77d97a7a9e6470115986"
+    },
+    {
+      "id": 45,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:44.991018+00:00",
+      "actor": "critic",
+      "action": "TASK_EXECUTED",
+      "payload_json": "{\"expert_id\": \"critic\", \"idempotency_key\": \"fce5eb817a597c928fb4e9b41f99e1fc75d338a27d18cf74d04a923d3dbd8ea2\", \"runtime_mode\": \"LOCAL_DETERMINISTIC\", \"skill_id\": \"artifact_quality_review\", \"skill_version\": \"1.0.0\", \"status\": \"PASS_RECOMMENDED\", \"task_id\": \"CRITIC-phase_1-a2\"}",
+      "payload_hash": "2602860328b85c3d5ac701e26d0b01300d80430c40469cc9bccf90cb12c06b63"
+    },
+    {
+      "id": 46,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:45.082583+00:00",
+      "actor": "scope_gate",
+      "action": "SCOPE_QA_RECORDED",
+      "payload_json": "{\"artifact_sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\", \"defect_count\": 0, \"deterministic_status\": \"PASS\", \"manifest_version\": 1}",
+      "payload_hash": "8f9f4ced7ab3495316f52e84faeaeed1cffe375c5261f23d0ee342d06eb14ff4"
+    },
+    {
+      "id": 47,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:45.501284+00:00",
+      "actor": "workflow_engine",
+      "action": "PHASE_GATE_DECIDED",
+      "payload_json": "{\"artifact_path\": \"02_Opportunity_and_Validation.md\", \"artifact_sha256\": \"4c6989b8d1f7a174f71a30b484ff4697ddd0544a8824cbd4046d8069f2c9e672\", \"blockers\": [], \"critic_attempts\": 2, \"critic_verdict_status\": \"PASS_RECOMMENDED\", \"defect_count\": 0, \"deterministic_checks\": {\"artifact_exists\": true, \"critic_read_only\": true, \"critic_sha256_match\": true, \"critic_verdict_present\": true, \"critic_verdict_status\": true, \"critic_zero_defects\": true, \"evidence_gate\": true, \"fact_integrity\": true, \"phase_valid\": true}, \"phase\": \"phase_1\", \"status\": \"PASS\"}",
+      "payload_hash": "cdaae0f7d3e6b0f1ede07059fb1bfa45df54544b31de1f1ac867e7512fc003c6"
+    },
+    {
+      "id": 48,
+      "project_id": "endcap-xr-m004r-evidence",
+      "timestamp": "2026-12-30T19:22:45.557337+00:00",
+      "actor": "workflow_engine",
+      "action": "PHASE_TRANSITION",
+      "payload_json": "{\"from\": \"phase_0\", \"to\": \"phase_1\"}",
+      "payload_hash": "ec93af884fb55a74f3fd96a206bfc19ae4b67425d80fab66c2d527c30987d520"
+    }
+  ],
+  "budget_ledger_rows": [
+    {
+      "id": 1,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "executive",
+      "role_key": "executive",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:executive_director:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 1507.0,
+      "model_id": "scripted:executive_director",
+      "idempotency_key": "43d59113119177d5aad68b316a2c586d0829e70a1ad1c1a22a318a3b2514baaa",
+      "created_at": "2026-12-30T19:22:25.386193+00:00"
+    },
+    {
+      "id": 2,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "research_planner",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:research_planner:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 711.0,
+      "model_id": "scripted:research_planner",
+      "idempotency_key": "3c2a59acd182596de0d9249326405c7ecdcc8e0bc75c23db57715d001b61f484",
+      "created_at": "2026-12-30T19:22:26.561405+00:00"
+    },
+    {
+      "id": 3,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "report_planner",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:report_planner:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 972.0,
+      "model_id": "scripted:report_planner",
+      "idempotency_key": "a43a9b4b457bde1cedf0d51abaa42aa6fb1f1deec0b0c017537a81a32b5d3e04",
+      "created_at": "2026-12-30T19:22:26.819699+00:00"
+    },
+    {
+      "id": 4,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "market_researcher",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:market_researcher:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 1360.0,
+      "model_id": "scripted:market_researcher",
+      "idempotency_key": "92acd60c3f992e8f0acc05910759135aaf0272cefc60cbec22ec3cf4ce855017",
+      "created_at": "2026-12-30T19:22:27.993729+00:00"
+    },
+    {
+      "id": 5,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "competitive_analyst",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:competitive_analyst:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 610.0,
+      "model_id": "scripted:competitive_analyst",
+      "idempotency_key": "e9b7355d534a3adbd5539d50ec7b2245337af165482c5379521027a6e19ae71d",
+      "created_at": "2026-12-30T19:22:28.735933+00:00"
+    },
+    {
+      "id": 6,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "technical_researcher",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:technical_researcher:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 497.0,
+      "model_id": "scripted:technical_researcher",
+      "idempotency_key": "753afa4337da8dbc41def64cb558edac7f14a43ff835754b611c92d43466e553",
+      "created_at": "2026-12-30T19:22:29.327882+00:00"
+    },
+    {
+      "id": 7,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "opposing_view",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:opposing_view:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 656.0,
+      "model_id": "scripted:opposing_view",
+      "idempotency_key": "ee077d4ad2e184d0905ec314e84a2b1368fea50bc399a4bc461224beb43aac9f",
+      "created_at": "2026-12-30T19:22:30.077001+00:00"
+    },
+    {
+      "id": 8,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "research_team",
+      "role_key": "fact_checker",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:fact_checker:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 1284.0,
+      "model_id": "scripted:fact_checker",
+      "idempotency_key": "f0b94b8eb85433dc07f5a929cb8f5db73bbb2d409fa8713ea865a018d2a27032",
+      "created_at": "2026-12-30T19:22:31.450933+00:00"
+    },
+    {
+      "id": 9,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "writer",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:writer:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 860.0,
+      "model_id": "scripted:writer",
+      "idempotency_key": "80e71142908dc4612986c0542565af37dd8d9e12320f60e6ed05a9847258506b",
+      "created_at": "2026-12-30T19:22:34.829675+00:00"
+    },
+    {
+      "id": 10,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "editor",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:editor:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 674.0,
+      "model_id": "scripted:editor",
+      "idempotency_key": "cc1a78c6a849de0b09d9a19b2f331c0d62ef76b2df3283e236a107ea46130ae9",
+      "created_at": "2026-12-30T19:22:35.599726+00:00"
+    },
+    {
+      "id": 11,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "judge_team",
+      "role_key": "critic",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:judge_critic:a1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 771.0,
+      "model_id": "scripted:judge_critic",
+      "idempotency_key": "148903291ad3bf62dabe887d879e40c04b6576ae3501f482ff5133b6f8a9a7e1",
+      "created_at": "2026-12-30T19:22:37.124942+00:00"
+    },
+    {
+      "id": 12,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "report_planner",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:report_remediation:a2",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 720.0,
+      "model_id": "scripted:report_remediation",
+      "idempotency_key": "5bf7ec98cfc10eda5eed64071f5497cdc3e8d2a8d57ba16285cf8257f0c32500",
+      "created_at": "2026-12-30T19:22:38.317541+00:00"
+    },
+    {
+      "id": 13,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "writer",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:writer:a2",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 801.0,
+      "model_id": "scripted:writer",
+      "idempotency_key": "de8c9fd4c2d1ac4fe5e4e1087b2dfef156a1b2bd6fff14b73fac114b571145e3",
+      "created_at": "2026-12-30T19:22:39.554735+00:00"
+    },
+    {
+      "id": 14,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "report_creation_team",
+      "role_key": "editor",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:editor:a2",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 587.0,
+      "model_id": "scripted:editor",
+      "idempotency_key": "23a8a90a41d8433b9566c77b98ec910fa0689bcba98870d3e07b382c4a9186dc",
+      "created_at": "2026-12-30T19:22:40.259241+00:00"
+    },
+    {
+      "id": 15,
+      "project_id": "endcap-xr-m004r-evidence",
+      "team_name": "judge_team",
+      "role_key": "critic",
+      "invocation_id": "e-8ae56ffe-d2af-4431-a9c7-58f2ebafe112:judge_critic:a2",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "latency_ms": 2303.0,
+      "model_id": "scripted:judge_critic",
+      "idempotency_key": "a601440ee8f11ab62edd5e950fdad7e56051afa7f43c57f13531d07f6ff057d5",
+      "created_at": "2026-12-30T19:22:44.927945+00:00"
+    }
+  ]
+}

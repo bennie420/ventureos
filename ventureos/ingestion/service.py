@@ -8,7 +8,8 @@ from typing import List, Optional, Tuple
 
 from ventureos.schemas.models import SourceDocument, VentureClassification
 
-SUPPORTED_EXTENSIONS = {".md", ".txt", ".pdf", ".json", ".csv"}
+TEXT_EXTENSIONS = {".md", ".txt", ".json", ".csv"}
+SUPPORTED_EXTENSIONS = TEXT_EXTENSIONS | {".pdf"}
 
 KEYWORD_FLAG_MAP = {
     "xr": ("xr", ["xr", "extended reality", "spatial computing"]),
@@ -39,19 +40,25 @@ def compute_sha256(file_path: Path) -> str:
     return h.hexdigest()
 
 
+def make_source_document_id(project_id: str, filename: str, digest_or_key: str) -> str:
+    """Build a deterministic, project-scoped, collision-free ``SRC-*`` identifier."""
+    token = hashlib.sha256(f"{project_id}:{filename}:{digest_or_key}".encode("utf-8")).hexdigest()[:8].upper()
+    return f"SRC-{token}"
+
+
 def ingest_files(
     project_id: str,
     paths: List[str | Path],
     unrelated_markers: Tuple[str, ...] = ("unrelated", "recipe", "vacation", "personal_notes"),
 ) -> List[SourceDocument]:
-    """Ingest local files with SHA-256 hash and explicit exclusion reasons for unrelated files."""
+    """Ingest local files with SHA-256 hash, project-scoped IDs, and honest extraction status."""
     docs: List[SourceDocument] = []
-    for idx, raw_path in enumerate(paths, start=1):
+    for raw_path in paths:
         p = Path(raw_path).resolve()
         if not p.is_file():
             docs.append(
                 SourceDocument(
-                    id=f"SRC-{idx:03d}",
+                    id=make_source_document_id(project_id, p.name, f"MISSING:{p}"),
                     project_id=project_id,
                     filename=p.name,
                     path=str(p),
@@ -66,20 +73,25 @@ def ingest_files(
         digest = compute_sha256(p)
         size = p.stat().st_size
         lower_name = p.name.lower()
+        suffix = p.suffix.lower()
 
-        if p.suffix.lower() not in SUPPORTED_EXTENSIONS:
+        if suffix not in SUPPORTED_EXTENSIONS:
             status = "EXCLUDED"
             reason = f"Unsupported file extension '{p.suffix}'."
         elif any(marker in lower_name for marker in unrelated_markers):
             status = "EXCLUDED"
             reason = f"Flagged as unrelated to venture scope based on filename '{p.name}'."
+        elif suffix == ".pdf":
+            # Never fabricate extracted PDF text or classify solely from filename.
+            status = "EXTRACTION_REQUIRED"
+            reason = "PDF text extraction is not configured; file hashed pending real extraction."
         else:
             status = "INGESTED"
             reason = None
 
         docs.append(
             SourceDocument(
-                id=f"SRC-{idx:03d}",
+                id=make_source_document_id(project_id, p.name, digest),
                 project_id=project_id,
                 filename=p.name,
                 path=str(p),
@@ -100,23 +112,31 @@ def classify_venture(
     override_risk_flags: Optional[List[str]] = None,
     override_actor: Optional[str] = None,
 ) -> VentureClassification:
-    """Deterministic keyword-based local classifier with founder override support."""
+    """Deterministic keyword-based local classifier with founder override support.
+
+    Only reads verified extracted text files (``.md``, ``.txt``, ``.json``, ``.csv``).
+    Unextracted files (e.g., ``EXTRACTION_REQUIRED`` PDFs) are never classified by filename alone.
+    """
     corpus_parts: List[str] = []
+    unextracted_count = 0
     for doc in source_docs:
+        if doc.extraction_status == "EXTRACTION_REQUIRED":
+            unextracted_count += 1
+            continue
         if doc.extraction_status != "INGESTED":
             continue
         p = Path(doc.path)
-        if p.suffix.lower() in {".md", ".txt", ".json", ".csv"} and p.is_file():
+        if p.suffix.lower() in TEXT_EXTENSIONS and p.is_file():
             corpus_parts.append(p.read_text(encoding="utf-8", errors="ignore").lower())
-        else:
-            corpus_parts.append(doc.filename.lower())
+        elif p.suffix.lower() == ".pdf":
+            unextracted_count += 1
     corpus = "\n".join(corpus_parts)
 
     detected_flags: List[str] = []
     detected_risk_flags: List[str] = []
     venture_types: List[str] = []
 
-    for key, (flag, terms) in KEYWORD_FLAG_MAP.items():
+    for _, (flag, terms) in KEYWORD_FLAG_MAP.items():
         if any(term in corpus for term in terms):
             if flag not in detected_flags:
                 detected_flags.append(flag)
@@ -141,7 +161,13 @@ def classify_venture(
 
     rationale = (
         f"Local deterministic classification matched {len(detected_flags)} flag(s)"
-        + (" with founder override applied." if has_override else ".")
+        + (" with founder override applied" if has_override else "")
+        + (
+            f"; {unextracted_count} source document(s) skipped pending text extraction"
+            if unextracted_count
+            else ""
+        )
+        + "."
     )
 
     return VentureClassification(

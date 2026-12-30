@@ -1,0 +1,25 @@
+{
+  "model": "ollama_chat/gemma4:12b",
+  "api_base": "http://localhost:11434",
+  "cloud_gemini_disabled": true,
+  "ollama_ps_observed": "EMPTY (no loaded model; nvidia-smi not found on host)",
+  "direct_api_chat_probe": {
+    "url": "http://localhost:11434/api/chat",
+    "num_ctx": 4096,
+    "prompt": "Reply OK",
+    "latency_ms": 105451,
+    "result": "TIMEOUT: The operation has timed out"
+  },
+  "results": [
+    {"test_id": "LOCAL-01", "status": "PASS", "note": "Ollama /api/tags reachable, gemma4:12b installed (8.0 GB, ID 6114515d63c1), ADK_CLOUD_GEMINI raises PermissionError"},
+    {"test_id": "LOCAL-02", "status": "FAIL", "note": "gemma4:12b inference timed out"},
+    {"test_id": "LOCAL-03", "status": "FAIL", "note": "gemma4:12b inference timed out"},
+    {"test_id": "LOCAL-04", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-05", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-06", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-07", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-08", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-09", "status": "BLOCKED", "note": "Halted due to confirmed gemma4:12b /api/chat timeout (105,451 ms)"},
+    {"test_id": "LOCAL-10", "status": "PASS", "note": "Passed in 24.43s: spoofed PASS blocked, missing token usage stored as None"}
+  ]
+}
