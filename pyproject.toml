@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ventureos"
 version = "0.4.0rc1"
-description = "VentureOS governed multi-agent startup planning pipeline (M004-R ADK 2.0 migration)"
+description = "Governed multi-agent venture planning pipeline built on native Google ADK 2.0 and an auditable SQLite Blackboard."
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "google-adk==2.17.1",
@@ -22,6 +23,12 @@ dev = [
     "pytest==9.1.1",
     "pytest-asyncio==1.4.0",
 ]
+
+[project.scripts]
+ventureos = "ventureos.cli:main"
+
+[project.urls]
+Repository = "https://github.com/bennie420/ventureos"
 
 [tool.setuptools.packages.find]
 include = ["ventureos*"]

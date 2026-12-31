@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master", "feat/**"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-tests:
+    name: Offline Deterministic Suite & Governance Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install VentureOS with dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify immutable snapshot integrity
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          report = json.loads(pathlib.Path("docs/m004r/evidence/snapshot_integrity_report.json").read_text(encoding="utf-8"))
+          mismatches = []
+          for rel, expected in report["files"].items():
+              p = pathlib.Path(rel)
+              if not p.exists():
+                  mismatches.append((rel, "MISSING"))
+                  continue
+              actual = hashlib.sha256(p.read_bytes()).hexdigest()
+              if actual != expected:
+                  mismatches.append((rel, f"{actual} != {expected}"))
+          assert not mismatches, f"original_skill_snapshot mutated: {mismatches[:5]}"
+          print(f"Snapshot verified: {len(report['files'])} files intact.")
+          PY
+
+      - name: Static governance scan (no deprecated ADK template classes or PYTEST_CURRENT_TEST)
+        run: |
+          python - <<'PY'
+          import ast, pathlib
+          banned = {"SequentialAgent", "ParallelAgent", "LoopAgent"}
+          hits = []
+          for path in sorted(pathlib.Path("ventureos").rglob("*.py")):
+              text = path.read_text(encoding="utf-8")
+              if "PYTEST_CURRENT_TEST" in text:
+                  hits.append(f"{path}: PYTEST_CURRENT_TEST")
+              tree = ast.parse(text, filename=str(path))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.ImportFrom):
+                      for alias in node.names:
+                          if alias.name in banned:
+                              hits.append(f"{path}:{node.lineno}: banned import {alias.name}")
+                  elif isinstance(node, ast.Import):
+                      for alias in node.names:
+                          if alias.name.split(".")[-1] in banned:
+                              hits.append(f"{path}:{node.lineno}: banned import {alias.name}")
+          assert not hits, "Governance violations:\n" + "\n".join(hits)
+          print("Static governance scan passed (0 banned imports, 0 PYTEST_CURRENT_TEST).")
+          PY
+
+      - name: Run deterministic pytest suite (zero cloud/LLM calls)
+        run: pytest tests -v --tb=short -W error::DeprecationWarning
