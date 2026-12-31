@@ -57,7 +57,8 @@ htmlcov/
 *.key
 secrets/
 
-# Local scratch & generated run outputs
+# Local scratch, worktrees & generated run outputs
+.worktrees/
 scratch_*/
 *.log
 *.tmp

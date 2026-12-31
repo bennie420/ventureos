@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      - name: Verify immutable snapshot integrity
+      - name: Verify versioned skill baseline integrity
         run: |
           python - <<'PY'
           import hashlib, json, pathlib
@@ -46,8 +46,10 @@ jobs:
               actual = hashlib.sha256(p.read_bytes()).hexdigest()
               if actual != expected:
                   mismatches.append((rel, f"{actual} != {expected}"))
-          assert not mismatches, f"original_skill_snapshot mutated: {mismatches[:5]}"
-          print(f"Snapshot verified: {len(report['files'])} files intact.")
+          assert not mismatches, (
+              f"Skill baseline changed without updating manifest/CHANGELOG.md: {mismatches[:5]}"
+          )
+          print(f"Skill baseline verified: {len(report['files'])} files match recorded SHA-256 manifest.")
           PY
 
       - name: Static governance scan (no deprecated ADK template classes or PYTEST_CURRENT_TEST)
