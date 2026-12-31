@@ -33,7 +33,7 @@ flowchart TD
 
     subgraph State["Authoritative System of Record"]
         BB[("SQLite Blackboard (WAL + BEGIN IMMEDIATE + Append-Only Triggers)")]
-        SNAP[("original_skill_snapshot/ (Immutable 58-file SHA-256 Contract)")]
+        SNAP[("original_skill_snapshot/ (Versioned 58-file Baseline Contract)")]
     end
 
     CLI --> APP
@@ -111,7 +111,7 @@ Implemented in [`ventureos/db/blackboard.py`](../ventureos/db/blackboard.py) wit
 | `projects` | Venture metadata, active `phase`, `manifest_version` | Optimistic concurrency check on manifest writes |
 | `source_documents` | Ingested files, raw-byte SHA-256, extraction status | Project-scoped PK `(project_id, id)`; `.pdf` flagged `EXTRACTION_REQUIRED` |
 | `classifications` | Venture classification & founder risk-flag overrides | Timestamped history |
-| `registry_definitions` / `canonical_artifacts` | Cached immutable registry & contract specs | Loaded from `original_skill_snapshot/` |
+| `registry_definitions` / `canonical_artifacts` | Cached versioned registry & contract specs | Loaded from `original_skill_snapshot/` baseline |
 | `manifest_items` | Per-project document scope & maturity tracking | Persists `phase` and `definition_version`; `expected_version` OCC |
 | `citations` | Grounded citation records | Idempotent insert (`save_citation_if_new`) |
 | `claims` | Classified evidence claims (`VERIFIED`/`FOUNDER_INPUT`/`ASSUMED`/`UNKNOWN`/`CONFLICTED`) | Canonical enum alignment; no silent upgrades |
@@ -141,7 +141,7 @@ ventureos/
 ├── schemas/
 │   └── models.py            # Canonical Pydantic records & EvidenceClassification <-> EvidenceMaturity mapping
 ├── registry/
-│   ├── loader.py            # Loads immutable original_skill_snapshot/ contracts
+│   ├── loader.py            # Loads versioned original_skill_snapshot/ baseline contracts
 │   ├── evaluator.py         # Manifest instantiation & risk-flag reactivation rules
 │   └── skill_validator.py   # Snapshot SHA-256 integrity validation
 ├── ingestion/
@@ -177,7 +177,7 @@ ventureos/
 │   ├── scope_gate.py        # Mandatory canonical deliverable & exclusion-reason validation
 │   ├── evidence_gate.py     # Evidence classification & anti-fabrication gate
 │   ├── fact_integrity.py    # Protected-fact mutation lock validator
-│   └── packet_checker.py    # Wraps immutable check_packet.py + supplemental contract checks
+│   └── packet_checker.py    # Wraps baseline check_packet.py + supplemental contract checks
 ├── workflow/
 │   └── engine.py            # Deterministic WorkflowEngine & sole evaluate_phase_gate() PASS authority
 └── export/

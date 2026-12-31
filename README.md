@@ -19,7 +19,7 @@ Most multi-agent prototypes let LLMs grade their own homework, pass raw prose be
 - **Two-Wave Synchronized Peer Architecture** — Research Team and Report Structure Prep run concurrently and synchronize at an ADK `JoinNode` *before* grounded drafting begins (preventing ungrounded claims).
 - **Independent Judge/Critic Team** — reads raw curated sources and the exact frozen `artifact_sha256` (never writer summaries), routes targeted remediation back to the responsible planner, and enforces a strict 3-attempt cap (`initial + 2 retries -> BLOCKED`).
 - **Authoritative SQLite Blackboard** — WAL mode, `BEGIN IMMEDIATE` transactions, thread-safe `RLock`, optimistic concurrency, append-only `events` triggers, idempotent writes, persisted `BudgetLedger`, and crash/restart recovery without duplicate rows or charges.
-- **Zero-trust boundaries** — tag-safe `<UNTRUSTED_DATA>` prompt wrapping, fail-closed `SkillExecutor`, locked-fact mutation detection, immutable 58-file contract snapshot (`original_skill_snapshot/`), and **zero** cloud LLM calls without explicit authorization.
+- **Zero-trust boundaries** — tag-safe `<UNTRUSTED_DATA>` prompt wrapping, fail-closed `SkillExecutor`, locked-fact mutation detection, auditable 58-file versioned skill baseline (`original_skill_snapshot/`), and **zero** cloud LLM calls without explicit authorization.
 
 ---
 
@@ -56,7 +56,7 @@ For the full layered diagram, Blackboard schema table, ADK 2.17.1 constraint not
 | **`tests/`** | Active | `64` deterministic offline tests (`T-01..T-67`) + test-only `helpers/scripted_llm.py` (`BaseLlm`) |
 | **`evals/`** | Opt-in | Local Ollama evaluation harness (`LOCAL-01..LOCAL-10`) invoking real ADK `App`/`Runner` + Blackboard |
 | **`docs/`** | Active | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/README.md`](docs/README.md), and full [`docs/m004r/`](docs/m004r/) review packet + exported JSON/MD evidence |
-| **`original_skill_snapshot/`** | Immutable | Read-only 58-file domain contract (81 doc definitions, 25 canonical outputs, upstream `check_packet.py`); SHA-256 verified |
+| **`original_skill_snapshot/`** | Versioned Baseline | 58-file source-of-truth & reference skill contract (81 doc definitions, 25 canonical outputs, upstream `check_packet.py`); extended via adapters and auditable via `CHANGELOG.md` + SHA-256 manifest |
 | **`m004_acceptance/`** | Superseded | Prior pre-recovery M004 acceptance archive, quarantined by [`SUPERSEDED_BY_M004R.md`](m004_acceptance/SUPERSEDED_BY_M004R.md) (preserved for audit history) |
 | **`.github/workflows/`** | Active | Offline CI running snapshot integrity, AST governance scan, and `pytest` with `-W error::DeprecationWarning` |
 | **`pyproject.toml`** | Active | Exact pinned dependencies, console script (`ventureos`), and pytest config |
@@ -119,7 +119,7 @@ We strictly separate **engineering integration proof** from **local model qualit
 | :--- | :--- | :--- |
 | **Deterministic regression & integration (`T-01..T-67`)** | **`64/64 PASS`** (`0` failed, `0` skipped, `0` warnings under `-W error::DeprecationWarning`) | [`docs/m004r/test_results.md`](docs/m004r/test_results.md) |
 | **Static governance & AST scan** | **`0`** deprecated template classes (`SequentialAgent`/`ParallelAgent`/`LoopAgent`), **`0`** `PYTEST_CURRENT_TEST` hits | `.github/workflows/ci.yml` + `T-56` |
-| **Immutable contract snapshot** | **`58/58`** files intact (aggregate SHA-256 `eb187f1d...3d9da`) | [`snapshot_integrity_report.json`](docs/m004r/evidence/snapshot_integrity_report.json) |
+| **Versioned skill baseline** | **`58/58`** files match recorded manifest (SHA-256 `eb187f1d...3d9da`; changes require `CHANGELOG.md` + manifest update) | [`snapshot_integrity_report.json`](docs/m004r/evidence/snapshot_integrity_report.json) |
 | **Local GPU evals (`LOCAL-01..LOCAL-10`, Intel Arc A770)** | Vulkan GPU fix verified (`100% GPU`): `qwen2.5:3b` `3/10` (`17.08 tok/s`), `hermes3:8b` `2/10` (`8.18 tok/s`), `gemma4:12b` loaded at `14.67 tok/s` (thinking tokens + `finish_task` schema drift under `LiteLlm`) | [`docs/m004r/local_model_evaluation.md`](docs/m004r/local_model_evaluation.md) |
 | **Cloud Gemini evals** | **Not executed / disabled** pending explicit founder authorization | `ADK_CLOUD_GEMINI` guard |
 
@@ -132,6 +132,8 @@ We strictly separate **engineering integration proof** from **local model qualit
 
 ## Documentation Index
 
+- **[`CONTRIBUTING.md`](CONTRIBUTING.md)** — Branch naming, Git worktrees, Conventional Commit PR/merge format, SemVer rules, and auditable skill-baseline policy
+- **[`CHANGELOG.md`](CHANGELOG.md)** — Versioned history from `0.1.0-m001` through `0.4.0rc1`
 - **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — Full architecture, sequence flow, Blackboard schema, package map, and Arc A770 GPU notes
 - **[`docs/README.md`](docs/README.md)** — Complete index of M004-R reports and exported evidence artifacts
 - **[`docs/m004r/architecture_decision_record.md`](docs/m004r/architecture_decision_record.md)** — M004-R recovery ADR
